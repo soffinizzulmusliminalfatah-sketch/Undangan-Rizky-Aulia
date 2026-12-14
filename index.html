@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#f5eee4">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Undangan Pernikahan Aulia &amp; Rizky</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&family=Marcellus&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&family=Marcellus&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#4a0f1d;--navy2:#7a1f33;--rose:#b8475e;--sage:#e9b9ae;--cream:#f6f1ea;--gold:#c2a15b;--ink:#3a1c25;
 --script:'Pinyon Script','Snell Roundhand',cursive;--serif:'Cormorant Garamond',Georgia,serif;--disp:'Marcellus',Georgia,serif}
@@ -189,6 +189,44 @@ body.opened .arch{animation:rise .5s .05s forwards cubic-bezier(.2,.8,.2,1)}
 body.opened .hero-t>*{animation:rise .5s forwards cubic-bezier(.2,.8,.2,1)}
 body.opened .hero-t>:nth-child(1){animation-delay:.1s}body.opened .hero-t>:nth-child(2){animation-delay:.18s}body.opened .hero-t>:nth-child(3){animation-delay:.26s}
 .joglo{transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .6s}
+
+/* ====== EFEK KERTAS + TIPOGRAFI MUDAH DIBACA ====== */
+:root{--serif:'Lora',Georgia,serif;
+--paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .2 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+--paper2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .03' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .6 0 0 0 0 .45 0 0 0 0 .3 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23m)'/%3E%3C/svg%3E");
+--paperL:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .85 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+body{font-family:var(--serif);font-size:17px;line-height:1.75}
+p{max-width:36ch}
+#salam,#acara{background:var(--paper),var(--paper2),rgba(249,243,232,.96);backdrop-filter:none;box-shadow:inset 0 0 70px rgba(140,100,60,.16)}
+#mempelai,#rsvp{background:var(--paper),var(--paper2),rgba(246,232,226,.96);backdrop-filter:none;box-shadow:inset 0 0 70px rgba(140,100,60,.16)}
+#save,#tutup{background:var(--paperL),rgba(74,15,29,.96);backdrop-filter:none;box-shadow:inset 0 0 80px rgba(0,0,0,.3)}
+section:not(#hero){border-top:1px solid rgba(160,120,70,.3)}
+section:not(#hero)::after{content:"";position:absolute;inset:12px;border:1px solid rgba(194,161,91,.55);outline:1px solid rgba(194,161,91,.28);outline-offset:-5px;pointer-events:none}
+.card{background:var(--paper),#fffaf0;border:1px solid #e3d3b8;box-shadow:0 18px 36px -20px rgba(74,15,29,.5),inset 0 0 30px rgba(140,100,60,.12)}
+.person .arch{box-shadow:0 14px 28px -16px rgba(74,15,29,.5)}
+.f input,.f select,.f textarea{background:#fffaf1;border-color:#d9bdc1;font-size:1rem}
+#bg::after{content:"";position:absolute;inset:0;background:var(--paper);opacity:.7;pointer-events:none;z-index:3}
+h2{font-family:var(--disp);font-weight:400;font-size:1.75rem;letter-spacing:.1em;text-transform:uppercase;line-height:1.3;color:#5b1424}
+h2::after{content:"";display:block;width:64px;height:2px;margin:14px auto 0;background:linear-gradient(90deg,transparent,#c2a15b,transparent)}
+#save h2,#tutup h2{color:#fff}
+.ar{font-family:var(--serif);font-style:italic;font-size:1.2rem;line-height:1.5;color:#5b1424}
+.person h3{font-family:var(--disp);font-weight:400;font-size:1.35rem;line-height:1.35;color:#5b1424}
+.person .p{font-size:1rem}
+.small{font-size:.92rem;opacity:.9}
+.cd span{font-size:.85rem;opacity:.95}
+#tutup .kel{font-size:1rem;line-height:1.7}
+.vs{font-family:var(--serif)}.gst{font-size:.9rem}
+
+/* ====== perbaikan: objek lebih kecil, tulisan terbaca ====== */
+.joglo{height:120px}
+#hero{padding-bottom:170px}
+.hero-t{text-shadow:0 0 14px rgba(255,245,235,.95),0 0 4px rgba(255,245,235,.9)}
+.fl.tr{width:66%}.fl.tl{width:48%}.fl.bl{width:40%}.fl.br{width:30%}
+.fl svg{animation:none}
+
+/* foto berdua di cover */
+.cph{height:clamp(130px,22vh,200px);aspect-ratio:3/4;margin:1.2vh 0 1.4vh;padding:5px;border:2px solid #cdb08e;border-radius:999px 999px 8px 8px;background:#fffaf0;box-shadow:0 10px 22px -10px rgba(74,15,29,.55)}
+.cph img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 25%;border-radius:999px 999px 4px 4px}
 </style>
 </head>
 <body class="lock">
@@ -200,7 +238,7 @@ body.opened .hero-t>:nth-child(1){animation-delay:.1s}body.opened .hero-t>:nth-c
  <div class="fl tl" id="fTL"></div><div class="fl tr" id="fTR"></div><div class="fl bl" id="fBL"></div><div class="fl br" id="fBR"></div>
  <div class="ct">
   <div class="tw ent" style="--e:.1s">the wedding of</div>
-  <div class="mono ent" style="--e:.25s"><span>A</span><span>R</span></div>
+  <div class="cph ent" style="--e:.25s"><img src="foto-couple.jpg" alt="Foto Aulia &amp; Rizky"></div>
   <div class="nm3 ent" style="--e:.4s">AULIA &amp; RIZKY</div>
   <div class="vs ent" style="--e:.5s">Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. (Q.S. Ar Rum : 21)</div>
   <div class="gst ent" style="--e:.6s">Kepada Yth. Bapak/Ibu/Saudara/i<b id="guest">Tamu Undangan</b></div>
@@ -332,9 +370,9 @@ $("#cal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text
  const svg=(b,o)=>`<svg class="ly" viewBox="0 0 480 800" preserveAspectRatio="xMidYMax slice" style="opacity:${o}">${b}</svg>`;
  let far='',mid='',fr='';
  for(let i=0;i<6;i++)far+=tree(i*92+R(-20,20),R(230,380),"#e7bdb8","#d79fa0",R(7,10));
- for(let i=0;i<4;i++)mid+=palm(40+i*135+R(-20,20),R(300,470),"#b55a68","#8f3347",R(5,8),7);
+ for(let i=0;i<4;i++)mid+=palm(40+i*135+R(-20,20),R(260,400),"#b55a68","#8f3347",R(5,8),7);
  mid+=tree(250,260,"#c9606f","#b8475e",8);
- for(let i=0;i<3;i++)fr+=palm(30+i*210+R(-20,20),R(200,330),"#b34659","#8d2a3c",R(4,6),9);
+ for(let i=0;i<3;i++)fr+=palm(30+i*210+R(-20,20),R(150,240),"#b34659","#8d2a3c",R(4,6),7);
  const fl=["#f3b6c1","#b34659","#fff","#f0c4c8","#c9606f"];
  for(let i=0;i<46;i++)fr+=`<circle cx="${R(0,480)}" cy="${R(752,800)}" r="${R(7,17)}" fill="${fl[i%5]}" opacity=".92"/>`;
  bg.innerHTML=svg(far,.75)+'<div class="mist" style="top:46%"></div>'+svg(mid,.92)+'<div class="mist" style="top:68%;animation-duration:34s"></div>'+svg(fr,1);
@@ -388,21 +426,40 @@ $("#rSend").onclick=()=>{
 };
 </script>
 <script>
-/* bunga cover */
+/* bunga realistis: kelopak berlapis, gradasi, urat daun */
 (function(){
  const R=(a,b)=>a+Math.random()*(b-a);
- const P={red:["#b3283f","#c6405a","#d9606f","#e88d8d","#8c1d30"],pink:["#e8a0aa","#f0b8bd","#f6cfd0","#fbe3e1","#c97080"],org:["#e98a4f","#f0a86a","#f5c389","#f8dbaa","#c0622f"],yel:["#f0cf86","#f5dca0","#f9e8bd","#fcf1d6","#c9a24d"]};
- const peony=(x,y,r,p)=>{let s=`<g transform="translate(${x} ${y})">`;[[9,1,0],[8,.74,14],[7,.5,6],[5,.3,20]].forEach(([n,k,o],j)=>{for(let i=0;i<n;i++)s+=`<ellipse rx="${r*k*.42}" ry="${r*k*.55}" cy="${-r*k*.5}" transform="rotate(${i*360/n+o})" fill="${p[j]}" stroke="${p[4]}" stroke-width=".8" opacity=".96"/>`});return s+`<circle r="${r*.1}" fill="#e8b84a"/></g>`};
- const lc=["#5c7a4a","#7f9a62","#a3b07a","#c0622f","#8d5a3a"];
- const leaf=(x,y,r,l,c)=>`<path transform="translate(${x} ${y}) rotate(${r})" d="M0 0Q${l*.5} -${l*.26} ${l} 0Q${l*.5} ${l*.26} 0 0Z" fill="${c}" stroke="rgba(60,40,20,.35)" stroke-width=".8"/>`;
- const cl=(w,h,fl)=>{let s='';fl.forEach(([x,y])=>{for(let i=0;i<7;i++)s+=leaf(x,y,R(-180,180),R(.2,.34)*w,lc[Math.floor(R(0,5))])});fl.forEach(([x,y,r,p])=>s+=peony(x,y,r,P[p]));return `<svg viewBox="0 0 ${w} ${h}">${s}</svg>`};
+ const C={red:["#5e0c1e","#b3283f","#e57a84"],pink:["#b85470","#e99aae","#fde3e4"],org:["#b94a18","#ee8a45","#fcd391"],yel:["#b98a22","#f1cc72","#fff1cc"]};
+ let d='<filter id="wob" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>';
+ for(const k in C){const[a,b,c]=C[k];d+=`<radialGradient id="pg-${k}" cx=".5" cy="1" r="1.05"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient><radialGradient id="pi-${k}" cx=".5" cy="1" r="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`}
+ d+='<linearGradient id="lg"><stop offset="0" stop-color="#2f4a2a"/><stop offset="1" stop-color="#86a45a"/></linearGradient><linearGradient id="lo"><stop offset="0" stop-color="#7a3416"/><stop offset="1" stop-color="#e0914a"/></linearGradient>';
+ document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${d}</defs></svg>`);
+ const pet=(L,w,f)=>`<path d="M0 0C${-w*.9} ${-L*.2} ${-w*1.15} ${-L*.8} ${-w*.4} ${-L*.97}Q${-w*.1} ${-L*1.06} 0 ${-L*1.02}Q${w*.1} ${-L*1.06} ${w*.4} ${-L*.97}C${w*1.15} ${-L*.8} ${w*.9} ${-L*.2} 0 0Z" fill="${f}" stroke="rgba(255,255,255,.22)" stroke-width=".6"/><path d="M0 0L0 ${-L*.75}" stroke="rgba(60,0,10,.2)" stroke-width="${L*.02+.4}" fill="none"/>`;
+ const peony=(x,y,r,k)=>{let s=`<g transform="translate(${x} ${y}) rotate(${R(0,360)})" filter="url(#wob)">`;
+  [[9,1,.44,'pg'],[8,.76,.42,'pg'],[7,.54,.4,'pi'],[6,.26,.4,'pi']].forEach(([n,m,w,g],j)=>{
+   if(j==3)for(let i=0;i<16;i++){const a=i*Math.PI/8;s+=`<circle cx="${Math.sin(a)*r*.17}" cy="${-Math.cos(a)*r*.17}" r="${r*.028}" fill="#f2c230"/>`}
+   for(let i=0;i<n;i++){const L=r*m*R(.92,1.08);s+=`<g transform="rotate(${i*360/n+j*17+R(-8,8)})">${pet(L,L*w,`url(#${g}-${k})`)}</g>`}});
+  return s+`<circle r="${r*.05}" fill="#8c1d30" opacity=".6"/></g>`};
+ const bloom=(x,y,r,k)=>{let s=`<g transform="translate(${x} ${y}) rotate(${R(0,72)})">`;for(let i=0;i<5;i++)s+=`<g transform="rotate(${i*72})">${pet(r,r*.55,`url(#pg-${k})`)}</g>`;return s+`<circle r="${r*.14}" fill="#e8b84a"/></g>`};
+ const leaf=(x,y,rot,l,o)=>{const w=l*.28;return `<g transform="translate(${x} ${y}) rotate(${rot})"><path d="M0 0C${l*.2} ${-w*1.2} ${l*.7} ${-w*1.1} ${l} 0C${l*.7} ${w*1.1} ${l*.2} ${w*1.2} 0 0Z" fill="url(#${o?'lo':'lg'})" stroke="rgba(30,40,20,.4)" stroke-width=".7"/><path d="M0 0Q${l*.5} ${-l*.03} ${l*.96} 0M${l*.25} 0L${l*.45} ${-w*.7}M${l*.25} 0L${l*.45} ${w*.7}M${l*.5} 0L${l*.7} ${-w*.6}M${l*.5} 0L${l*.7} ${w*.6}" stroke="rgba(255,255,255,.28)" stroke-width=".8" fill="none"/></g>`};
+ const sprig=(x,y,rot,l)=>{let s=`<g transform="translate(${x} ${y}) rotate(${rot})" opacity=".45"><path d="M0 0Q${l*.5} ${-l*.1} ${l} 0" stroke="#c4a67f" stroke-width="1.5" fill="none"/>`;for(let i=1;i<6;i++){const px=l*i/6;[-1,1].forEach(sd=>s+=`<ellipse cx="${px}" cy="${sd*l*.05}" rx="${l*.08}" ry="${l*.035}" fill="#cdb48f" transform="rotate(${sd*35} ${px} 0)"/>`)}return s+'</g>'};
+ const cl=(w,h,fl)=>{let s='';for(let i=0;i<3;i++)s+=sprig(R(0,w*.5),R(h*.2,h*.8),R(-70,70),w*.45);
+  fl.forEach(([x,y])=>{for(let i=0;i<6;i++)s+=leaf(x,y,R(-180,180),R(.2,.33)*w,Math.random()<.3)});
+  fl.forEach(([x,y,r,k])=>s+=r>34?peony(x,y,r,k):bloom(x,y,r,k));
+  return `<svg viewBox="0 0 ${w} ${h}">${s}</svg>`};
  const put=(id,w,h,f)=>document.getElementById(id).innerHTML=cl(w,h,f);
  put("fTR",330,300,[[215,120,98,"red"],[300,60,56,"pink"],[120,60,48,"yel"],[300,190,40,"org"],[170,225,30,"pink"]]);
- put("fTL",260,220,[[95,75,70,"pink"],[185,38,32,"yel"],[40,150,36,"org"],[165,130,26,"red"]]);
+ put("fTL",260,220,[[95,75,70,"pink"],[185,38,34,"yel"],[40,150,36,"org"],[165,130,26,"red"]]);
  put("fBL",220,330,[[75,215,80,"pink"],[130,110,44,"org"],[55,300,46,"red"],[160,290,28,"yel"],[40,120,30,"pink"]]);
  put("fBR",150,180,[[85,60,44,"org"],[60,135,36,"red"],[120,125,26,"yel"]]);
+ /* bunga di dasar pemandangan */
+ const ly=document.querySelectorAll('#bg .ly')[2];
+ if(ly){ly.querySelectorAll(':scope > circle').forEach(c=>c.remove());let s='';const ks=Object.keys(C);
+  for(let i=0;i<16;i++){const x=R(10,470),y=R(752,796),r=R(13,22);s+=leaf(x,y+8,R(-170,-10),r*2.2,Math.random()<.2)+(i%3?bloom(x,y,r*.8,ks[i%4]):peony(x,y,r,ks[i%4]))}
+  ly.insertAdjacentHTML('beforeend',s)}
 })();
 </script>
+
 
 </body>
 </html>
