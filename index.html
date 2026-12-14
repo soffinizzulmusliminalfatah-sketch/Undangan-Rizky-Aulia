@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#3f97ad">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Undangan Pernikahan Aulia &amp; Rizky</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&family=Marcellus&display=swap" rel="stylesheet">
@@ -157,20 +158,86 @@ body.gust .lf{animation-duration:calc(var(--t)*.55)}
 #save,#tutup{background:rgba(28,42,82,.88);backdrop-filter:blur(3px)}
 .card{background:rgba(255,255,255,.86)}
 @media (prefers-reduced-motion:reduce){.tr,.bird,.bird svg,.lf,.mist{animation:none!important}.lf,.bird{display:none}}
+
+/* ====== COVER BARU: wayang & ornamen ukir ====== */
+#cover{background:none}
+#cover .sky{position:absolute;inset:0;background:linear-gradient(180deg,#3f97ad 0%,#70b9c6 35%,#b6dcdb 68%,#e8efe4 100%);transition:opacity 1.4s .5s}
+#cover.open .sky{opacity:0}
+.cl{position:absolute;width:80%;height:110px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.75),transparent 70%);animation:drift 30s ease-in-out infinite alternate}
+.cl.c1{top:30%;left:-10%}.cl.c2{top:52%;right:-20%;animation-duration:42s}
+#cover .inner{overflow:hidden}
+.orn>div{position:absolute;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(70,50,20,.35));transition:transform 1.8s cubic-bezier(.65,0,.2,1)}
+.orn svg{width:100%;height:100%;animation:spin 90s linear infinite}
+.orn .m{top:-150px;left:50%;width:330px;height:330px;margin-left:-165px}
+.orn .s1{top:-40px;left:-100px;width:230px;height:230px}.orn .s2{top:-40px;right:-100px;width:230px;height:230px}
+.orn .s1 svg{animation-direction:reverse}
+#cover.open .orn>div{transform:translateY(-130%)}
+.cvm{position:absolute;inset:0 0 auto;padding-top:clamp(120px,19vh,170px);text-align:center;transition:opacity .9s,transform 1.4s}
+#cover.open .cvm{opacity:0;transform:scale(1.12)}
+.cvm .t1{font-family:var(--disp);letter-spacing:.2em;font-size:.82rem;color:var(--navy)}
+.cvm .nm{font-family:var(--script);color:#fff;font-size:clamp(3rem,15vw,4.3rem);line-height:1.15;text-shadow:0 3px 16px rgba(10,50,70,.45)}
+.cvm .nm span{margin:0 .08em;color:#ffe7a3}
+.cvm .t2{font-family:var(--disp);letter-spacing:.12em;font-size:.82rem;line-height:1.7;color:var(--navy);max-width:24ch;margin:10px auto 0}
+.wy{position:absolute;left:0;right:0;bottom:8vh;height:min(50vh,400px);display:flex;justify-content:center;gap:8px}
+.fg{height:100%;transition:transform 1.6s cubic-bezier(.65,0,.2,1)}
+.fg svg{height:100%;width:auto;display:block;filter:drop-shadow(0 8px 10px rgba(60,35,10,.35));animation:wsw 5s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes wsw{to{rotate:1.6deg}}
+#cover.open .fg:first-child{transform:translateX(-130%)}#cover.open .fg:last-child{transform:translateX(130%)}
+.lv{position:absolute;bottom:-14px;width:64%;height:38%;pointer-events:none;z-index:3;transition:transform 1.6s cubic-bezier(.65,0,.2,1)}
+.lv.l{left:-16%}.lv.r{right:-16%;transform:scaleX(-1)}
+.lv svg{width:100%;height:100%;overflow:visible;transform-origin:0 100%;animation:lsw 6s ease-in-out infinite alternate}
+@keyframes lsw{to{rotate:3deg}}
+#cover.open .lv.l{transform:translateX(-120%)}#cover.open .lv.r{transform:scaleX(-1) translateX(-120%)}
+.cvc{position:absolute;z-index:4;left:7%;right:7%;bottom:5vh;padding:22px 18px 24px;text-align:center;color:#1f2a3d;background:rgba(255,255,255,.3);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);border:1px solid rgba(255,255,255,.75);border-radius:20px;box-shadow:0 18px 40px -18px rgba(20,60,80,.5);transition:opacity .8s,transform 1.2s}
+#cover.open .cvc{opacity:0;transform:translateY(40px)}
+.cvc .to{font-size:.95rem;font-weight:600;line-height:1.35;max-width:30ch;margin:0 auto}
+.cvc .guest{font-family:var(--disp);font-size:1.55rem;margin:8px 0;color:#0b2540}
+.cvb{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:12px;margin-top:16px;padding:13px 32px;border:0;border-radius:40px;background:#0d5c7b;color:#fff;font-family:var(--disp);font-size:1rem;letter-spacing:.05em;cursor:pointer;box-shadow:0 8px 20px -6px rgba(8,60,90,.7)}
+.cvb::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 3s infinite}
+.cvb:focus-visible{outline:3px solid #ffe7a3;outline-offset:3px}
+.ent{opacity:0;transform:translateY(20px);animation:cvIn 1s var(--e,0s) forwards cubic-bezier(.2,.8,.2,1)}
+@keyframes cvIn{to{opacity:1;transform:none}}
+#cover .bird{z-index:5}
+@media (prefers-reduced-motion:reduce){.ent{opacity:1;transform:none}.orn svg,.fg svg,.lv svg,.cl{animation:none!important}}
 </style>
 </head>
 <body class="lock">
 
 <!-- COVER -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e0a0"/><stop offset=".5" stop-color="#c99a3c"/><stop offset="1" stop-color="#7a4a1d"/></linearGradient>
+ <pattern id="kw" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="6" fill="none" stroke="#5a3515" stroke-width="1"/><circle cx="8" cy="8" r="2" fill="#5a3515"/></pattern>
+ <symbol id="wy" viewBox="0 0 130 300">
+  <g stroke="#4a2c12" stroke-width="1.3" stroke-linejoin="round">
+   <path d="M44 24C34 16 40 2 55 3C68 4 72 14 66 22Z" fill="url(#gd)"/>
+   <path d="M47 25V14L53 18L57 7L63 17L69 11L70 25Z" fill="#e8c35f"/>
+   <path d="M50 25H70L88 33L71 35L73 40L68 43L66 52H54Z" fill="url(#gd)"/>
+   <path d="M55 52H66V61H55Z" fill="url(#gd)"/>
+   <path d="M42 60H78L90 130L108 285H18L34 130Z" fill="url(#gd)"/>
+   <path d="M42 60H78L90 130L108 285H18L34 130Z" fill="url(#kw)" opacity=".75"/>
+   <path d="M42 60L90 130L84 137L36 72Z" fill="#8c5a2b"/>
+   <path d="M74 64L118 96L114 105L70 79Z" fill="url(#gd)"/>
+   <path d="M44 64L28 118L36 122L50 78Z" fill="url(#gd)"/>
+   <path d="M22 268H104" fill="none"/>
+  </g>
+  <circle cx="118" cy="98" r="4" fill="#e8c35f" stroke="#4a2c12"/><path d="M72 31l6 1.2" stroke="#2a1608" stroke-width="1.5"/>
+ </symbol></defs></svg>
 <div id="cover">
- <div class="inner">
-  <div class="door l"></div><div class="door r"></div>
-  <div class="cv-text">
-   <div class="t">THE WEDDING OF</div>
-   <div class="n">Aulia<i>&amp;</i>Rizky</div>
+ <div class="sky"><i class="cl c1"></i><i class="cl c2"></i></div>
+ <div class="inner cv2">
+  <div class="orn" id="orn"></div>
+  <div class="cvm">
+   <div class="ent t1" style="--e:.3s">THE WEDDING OF</div>
+   <div class="ent nm" style="--e:.5s">Aulia<span>&amp;</span>Rizky</div>
+   <div class="ent t2" style="--e:.8s">WE INVITE YOU TO CELEBRATE OUR WEDDING</div>
+  </div>
+  <div class="wy"><div class="fg"><svg viewBox="0 0 130 300"><use href="#wy"/></svg></div><div class="fg"><svg viewBox="0 0 130 300" style="transform:scaleX(-1)"><use href="#wy"/></svg></div></div>
+  <div class="lv l" id="lvl"></div><div class="lv r" id="lvr"></div>
+  <div class="cvc ent" style="--e:1.1s">
    <div class="to">Kepada Yth. Bapak/Ibu/Saudara/i</div>
    <div class="guest" id="guest">Tamu Undangan</div>
-   <button class="btn" id="openBtn">Buka Undangan</button>
+   <div class="to">Dengan hormat, kami mengundang Anda ke pernikahan kami.</div>
+   <button class="cvb" id="openBtn" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8.5 12.5L12 16l3.5-3.5"/></svg>Buka Undangan</button>
   </div>
  </div>
 </div>
@@ -351,6 +418,26 @@ $("#rSend").onclick=()=>{
   if(!CFG.wa){alert("Nomor WhatsApp belum diisi pada pengaturan CFG.wa");return}
   open("https://wa.me/"+CFG.wa+"?text="+encodeURIComponent(t),"_blank");
 };
+</script>
+<script>
+/* cover: ornamen, daun, burung */
+(function(){
+ const R=(a,b)=>a+Math.random()*(b-a);
+ let s='';[[16,100,'#b7a68c',0],[12,72,'#a8957a',11],[8,48,'#cdbea6',5]].forEach(([n,L,c,o])=>{for(let i=0;i<n;i++)s+=`<path transform="rotate(${i*360/n+o})" d="M0 -${L*.3}Q${L*.24} -${L*.65} 0 -${L}Q-${L*.24} -${L*.65} 0 -${L*.3}Z" fill="${c}" stroke="#7d6c53" stroke-width="1.2"/>`});
+ s+='<circle r="16" fill="#e9dcc6" stroke="#7d6c53" stroke-width="1.2"/><circle r="7" fill="#b7a68c" stroke="#7d6c53"/>';
+ const ro=`<svg viewBox="-105 -105 210 210">${s}</svg>`;
+ $("#orn").innerHTML=`<div class="m">${ro}</div><div class="s1">${ro}</div><div class="s2">${ro}</div>`;
+ const cols=["#2f6a45","#3f7d4e","#5a9a62","#7fb27a"];let g='';
+ [[-8,1.05],[-34,1],[-58,.9],[-82,.8],[-104,.7]].forEach(([r,k],i)=>{g+=`<g transform="rotate(${r}) scale(${k})"><path d="M0 0C50 -70 170 -80 250 -24C170 34 50 46 0 0Z" fill="${cols[i%4]}"/><path d="M0 0Q125 -22 245 -24M60 -12L90 -50M110 -18L140 -56M160 -22L190 -52" stroke="rgba(255,255,255,.35)" stroke-width="2" fill="none"/></g>`});
+ g+='<circle cx="40" cy="-30" r="12" fill="#e9d5dc"/><circle cx="52" cy="-42" r="8" fill="#f3e3e8"/>';
+ const lf=`<svg viewBox="0 -280 300 300"><g transform="translate(0 0)">${g}</g></svg>`;
+ $("#lvl").innerHTML=lf;$("#lvr").innerHTML=lf;
+ const inn=$("#cover .inner");
+ for(let i=0;i<4;i++){const b=document.createElement("div"),z=R(.7,1.2);b.className="bird";
+  b.style.cssText=`top:${R(26,48)}%;--t:${R(24,38)}s;--dl:${-R(0,30)}s`;
+  b.innerHTML=`<svg width="${34*z}" height="${16*z}" viewBox="0 0 34 16"><path d="M1 12Q9 -2 17 11Q25 -2 33 12" fill="none" stroke="#15233f" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+  b.firstChild.style.animationDelay=-R(0,.5)+"s";inn.appendChild(b)}
+})();
 </script>
 </body>
 </html>
