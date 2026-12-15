@@ -227,45 +227,80 @@ h2::after{content:"";display:block;width:64px;height:2px;margin:14px auto 0;back
 /* foto berdua di cover */
 .cph{height:clamp(130px,22vh,200px);aspect-ratio:3/4;margin:1.2vh 0 1.4vh;padding:5px;border:2px solid #cdb08e;border-radius:999px 999px 8px 8px;background:#fffaf0;box-shadow:0 10px 22px -10px rgba(74,15,29,.55)}
 .cph img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 25%;border-radius:999px 999px 4px 4px}
+
+/* ====== ANIMASI SINEMATIK: pembuka, latar parallax 3D, teks ====== */
+#cover{background:none;transition:none}
+#cover.open{opacity:1;pointer-events:none}
+#iv{position:relative;width:100%;max-width:480px;height:100%;overflow:hidden}
+.fbg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,#5a0c1f,#1f040b) center/cover;transition:opacity 1.6s .9s}
+.fo{position:absolute;top:-4%;bottom:-4%;width:56%;transition:transform 3s cubic-bezier(.6,0,.25,1),opacity 1.2s 1.8s}
+.fo.l{left:-6%;transform-origin:0 50%}.fo.r{right:-6%;transform-origin:100% 50%}
+.fo svg{width:100%;height:100%;display:block;animation:fsw2 7s ease-in-out infinite alternate}
+@keyframes fsw2{to{transform:scale(1.03) rotate(.8deg)}}
+.wyw{position:absolute;bottom:14%;width:50%;transition:transform 2.8s cubic-bezier(.5,0,.3,1),opacity 1.4s 1.2s}
+.wyw.a{left:2%;rotate:-5deg}.wyw.b{right:1%;width:46%;rotate:4deg}
+.wy{animation:wyRise 3.4s .4s both cubic-bezier(.2,.8,.2,1)}
+.wy svg{display:block;width:100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5));animation:wsw 6s 3.8s ease-in-out infinite alternate}
+@keyframes wyRise{from{transform:translateY(70%);opacity:0}to{transform:none;opacity:1}}
+@keyframes wsw{to{transform:rotate(1.6deg) translateY(-4px)}}
+.ct2{position:absolute;left:0;right:0;bottom:4vh;text-align:center;z-index:5;transition:opacity .8s}
+#cover .gst{color:#f1dcc0;margin:0 0 4px}#cover .gst b{color:#fff}
+#cover.open .fo.l{transform:translateX(-80%) scale(1.7);opacity:0}
+#cover.open .fo.r{transform:translateX(80%) scale(1.7);opacity:0}
+#cover.open .wyw{transform:translateY(-30%) scale(1.25);opacity:0}
+#cover.open .fbg{opacity:0}#cover.open .ct2{opacity:0}
+#iv.im .fo,#iv.im .wyw{display:none}
+#iv.im .fbg{transition:transform 3s cubic-bezier(.6,0,.25,1),opacity 1.6s 1.2s}
+#cover.open #iv.im .fbg{transform:scale(1.8)}
+
+#bg{background:radial-gradient(ellipse at 50% 28%,#fffaf0,#f3e7d2 60%,#ead9bd)}
+#bg .ly svg,#bg .ly img{width:100%;height:100%;display:block;transform-origin:50% 100%;animation:dolly 30s cubic-bezier(.25,.6,.3,1) forwards paused}
+#bg .ly img{object-fit:cover;object-position:50% 100%}
+body.opened #bg .ly svg,body.opened #bg .ly img{animation-play-state:running}
+@keyframes dolly{to{transform:scale(var(--z,1.08))}}
+.pf{transform-box:fill-box;transform-origin:50% 100%;animation:puff 9s ease-out infinite}
+@keyframes puff{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:.7}100%{opacity:0;transform:translate(30px,-70px) scale(1.8)}}
+.lt{animation:fk 2.6s ease-in-out infinite alternate}
+@keyframes fk{0%{opacity:.72}30%{opacity:1}55%{opacity:.82}100%{opacity:.95}}
+.bf{position:absolute;left:-40px;top:38%;z-index:2;animation:bfly 26s 5s ease-in-out infinite}
+@keyframes bfly{0%{transform:translate(0,0) rotate(15deg)}20%{transform:translate(120px,-60px) rotate(-10deg)}40%{transform:translate(230px,40px) rotate(20deg)}60%{transform:translate(330px,-30px) rotate(-8deg)}80%{transform:translate(430px,50px) rotate(14deg)}100%{transform:translate(560px,-20px) rotate(0)}}
+.wg{transform-box:fill-box;transform-origin:100% 50%;animation:wf .28s ease-in-out infinite alternate}
+.wg.r{transform-origin:0 50%}
+@keyframes wf{to{transform:scaleX(.3)}}
+
+#hero{justify-content:flex-start;padding:15svh 28px 170px}
+#hero .hero-t{margin:0;color:#6b1a2d;text-shadow:0 0 16px rgba(255,248,232,.95),0 0 4px rgba(255,248,232,.9)}
+#hero .t{font-family:var(--disp);font-size:.85rem;letter-spacing:.38em;padding-left:.38em}
+#hero h1{font-family:var(--script);font-weight:400;font-size:3.9rem;line-height:1.05;color:#a67a28;margin:8px 0 10px}
+#hero .d{font-family:var(--serif);font-size:.95rem;letter-spacing:.3em;color:#6b1a2d}
+body.opened #hero .a1{animation:floatIn 2.6s 3.2s both cubic-bezier(.2,.7,.2,1),bob 9s 6s ease-in-out infinite}
+body.opened #hero .a2{animation:floatIn 2.8s 4.3s both cubic-bezier(.2,.7,.2,1),bob 9s 7.1s ease-in-out infinite,glow 5s 7.2s ease-in-out infinite}
+body.opened #hero .a3{animation:floatIn 2.6s 5.5s both cubic-bezier(.2,.7,.2,1),bob 9s 8.2s ease-in-out infinite}
+@keyframes floatIn{from{opacity:0;transform:translateY(28px);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes bob{50%{translate:0 -5px}}
+@keyframes glow{50%{text-shadow:0 0 20px rgba(255,236,170,1),0 0 4px rgba(255,248,226,.9)}}
+@media (prefers-reduced-motion:reduce){.fo svg,.wy,.wy svg,.pf,.lt,.bf,.wg,#bg .ly svg,#bg .ly img{animation:none!important}#hero .t,#hero h1,#hero .d{opacity:1!important}}
 </style>
 </head>
 <body class="lock">
 
-<!-- COVER -->
-<!-- COVER -->
-<div id="cover"><div class="cv3">
- <div class="ar3"></div>
- <div class="fl tl" id="fTL"></div><div class="fl tr" id="fTR"></div><div class="fl bl" id="fBL"></div><div class="fl br" id="fBR"></div>
- <div class="ct">
-  <div class="tw ent" style="--e:.1s">the wedding of</div>
-  <div class="cph ent" style="--e:.25s"><img src="foto-couple.jpg" alt="Foto Aulia &amp; Rizky"></div>
-  <div class="nm3 ent" style="--e:.4s">AULIA &amp; RIZKY</div>
-  <div class="vs ent" style="--e:.5s">Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. (Q.S. Ar Rum : 21)</div>
-  <div class="gst ent" style="--e:.6s">Kepada Yth. Bapak/Ibu/Saudara/i<b id="guest">Tamu Undangan</b></div>
-  <button class="cvb2 ent" style="--e:.7s" id="openBtn" type="button">Buka Undangan</button>
+<!-- COVER: lapisan pembuka -->
+<div id="cover"><div id="iv">
+ <div class="ct2">
+  <div class="gst ent" style="--e:2.2s">Kepada Yth. Bapak/Ibu/Saudara/i<b id="guest">Tamu Undangan</b></div>
+  <button class="cvb2 ent" style="--e:2.5s" id="openBtn" type="button">Buka Undangan</button>
  </div>
 </div></div>
-
 
 <div id="bg" aria-hidden="true"></div>
 <main class="wrap">
  <!-- HERO -->
  <section id="hero">
-  <div class="sun"></div>
-  <div class="petals" id="petals"></div>
-  <div class="arch"><div class="ph" id="heroPh">A&amp;R</div></div>
   <div class="hero-t">
-   <div class="t">THE WEDDING OF</div>
-   <h1>Aulia &amp; Rizky</h1>
-   <div class="d">04 · 04 · 2027</div>
+   <div class="t a1">THE WEDDING OF</div>
+   <h1 class="a2">Aulia &amp; Rizky</h1>
+   <div class="d a3">04 · 04 · 2027</div>
   </div>
-  <!-- siluet joglo -->
-  <svg class="joglo" viewBox="0 0 480 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-   <path d="M0 220V170Q60 150 110 160 160 100 240 40 320 100 370 160 420 150 480 170V220Z" fill="#7a1f33"/>
-   <path d="M120 165Q240 120 360 165" stroke="#e9b9ae" stroke-width="2" fill="none"/>
-   <path d="M0 220V190Q120 170 240 188 360 170 480 190V220Z" fill="#4a0f1d"/>
-   <g fill="#b8475e"><circle cx="40" cy="200" r="9"/><circle cx="64" cy="208" r="7"/><circle cx="440" cy="200" r="9"/><circle cx="414" cy="208" r="7"/><circle cx="100" cy="210" r="6"/><circle cx="380" cy="210" r="6"/></g>
-  </svg>
  </section>
 
  <!-- SALAM -->
@@ -341,6 +376,7 @@ h2::after{content:"";display:block;width:64px;height:2px;margin:14px auto 0;back
 /* ====== PENGATURAN — ganti sesuai kebutuhan ====== */
 const CFG={
   wa:"",            // nomor WhatsApp penerima RSVP, contoh "6281234567890"
+  layers:{intro:"",bg:""}, // opsional: alamat gambar AI untuk lapisan pembuka & latar (kosong = pakai ilustrasi bawaan)
   music:"lagu.mp3",         // alamat file musik, contoh "lagu.mp3"
   photos:{hero:"foto-couple.jpg",bride:"foto-mempelai-wanita.jpg",groom:"foto-mempelai-pria.jpg"}, // alamat foto, contoh "foto-couple.jpg"
   mapUrl:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("Wisma Batari, Jl. Slamet Riyadi No.183, Kemlayan, Serengan, Surakarta"),
@@ -351,48 +387,9 @@ const $=s=>document.querySelector(s);
 // nama tamu dari link: ...html?to=Nama+Tamu
 const to=new URLSearchParams(location.search).get("to");if(to)$("#guest").textContent=to;
 // foto
-[["hero","#heroPh"],["bride","#bridePh"],["groom","#groomPh"]].forEach(([k,s])=>{if(CFG.photos[k])$(s).innerHTML='<img src="'+CFG.photos[k]+'" alt="">'});
+[["bride","#bridePh"],["groom","#groomPh"]].forEach(([k,s])=>{if(CFG.photos[k])$(s).innerHTML='<img src="'+CFG.photos[k]+'" alt="">'});
 $("#map").href=CFG.mapUrl;
 $("#cal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Pernikahan Aulia & Rizky")+"&dates=20270403T235000Z/20270404T070000Z&location="+encodeURIComponent("Wisma Batari, Jl. Slamet Riyadi No.183, Surakarta");
-
-// ===== Pemandangan hutan: pohon, burung, daun =====
-(function(){
- const R=(a,b)=>a+Math.random()*(b-a),bg=$("#bg");
- const palm=(x,h,c1,c2,s,w)=>{const tx=x+R(-30,30),ty=800-h;
-  let g=`<g class="tr" style="--s:${s}s;--d:${-R(0,5)}s;transform-origin:${x}px 800px"><path d="M${x} 800Q${x+R(-45,45)} ${800-h*.55} ${tx} ${ty}" stroke="${c2}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
-  for(let i=0;i<8;i++){const a=-178+i*24+R(-6,6),L=R(70,115)*(w/7);
-   g+=`<path transform="translate(${tx} ${ty}) rotate(${a})" d="M0 0Q${L*.5} -${L*.28} ${L} ${L*.12}Q${L*.5} ${L*.1} 0 0Z" fill="${i%2?c1:c2}"/>`}
-  return g+'</g>'};
- const tree=(x,h,c1,c2,s)=>{const ty=800-h;
-  let g=`<g class="tr" style="--s:${s}s;--d:${-R(0,5)}s;--a:1.1deg;transform-origin:${x}px 800px"><path d="M${x} 800L${x+R(-6,6)} ${ty}" stroke="${c2}" stroke-width="9" stroke-linecap="round"/>`;
-  for(let i=0;i<6;i++)g+=`<circle cx="${x+R(-48,48)}" cy="${ty+R(-34,34)}" r="${R(28,52)}" fill="${i%2?c1:c2}"/>`;
-  return g+'</g>'};
- const svg=(b,o)=>`<svg class="ly" viewBox="0 0 480 800" preserveAspectRatio="xMidYMax slice" style="opacity:${o}">${b}</svg>`;
- let far='',mid='',fr='';
- for(let i=0;i<6;i++)far+=tree(i*92+R(-20,20),R(230,380),"#e7bdb8","#d79fa0",R(7,10));
- for(let i=0;i<4;i++)mid+=palm(40+i*135+R(-20,20),R(260,400),"#b55a68","#8f3347",R(5,8),7);
- mid+=tree(250,260,"#c9606f","#b8475e",8);
- for(let i=0;i<3;i++)fr+=palm(30+i*210+R(-20,20),R(150,240),"#b34659","#8d2a3c",R(4,6),7);
- const fl=["#f3b6c1","#b34659","#fff","#f0c4c8","#c9606f"];
- for(let i=0;i<46;i++)fr+=`<circle cx="${R(0,480)}" cy="${R(752,800)}" r="${R(7,17)}" fill="${fl[i%5]}" opacity=".92"/>`;
- bg.innerHTML=svg(far,.75)+'<div class="mist" style="top:46%"></div>'+svg(mid,.92)+'<div class="mist" style="top:68%;animation-duration:34s"></div>'+svg(fr,1);
- // burung
- for(let i=0;i<7;i++){const b=document.createElement("div"),z=R(.7,1.4);b.className="bird";
-  b.style.cssText=`top:${R(6,48)}%;--t:${R(22,40)}s;--dl:${-R(0,30)}s`;
-  b.innerHTML=`<svg width="${34*z}" height="${16*z}" viewBox="0 0 34 16"><path d="M1 12Q9 -2 17 11Q25 -2 33 12" fill="none" stroke="#7a1f33" stroke-width="2.4" stroke-linecap="round"/></svg>`;
-  b.firstChild.style.animationDelay=-R(0,.5)+"s";bg.appendChild(b)}
- // daun berguguran
- const lc=["#b8475e","#e9b9ae","#e9b3bd","#a8404f","#f1d39a"];
- for(let i=0;i<24;i++){const l=document.createElement("i");l.className="lf";
-  l.style.cssText=`left:${R(0,100)}%;--w:${R(9,18)}px;--dx:${R(60,200)}px;--t:${R(11,20)}s;--dl:${-R(0,20)}s;background:${lc[i%5]};opacity:${R(.6,.95)}`;bg.appendChild(l)}
- // parallax + hembusan angin saat scroll
- const ly=[...bg.querySelectorAll(".ly")],k=[.03,.06,.1];let gt;
- addEventListener("scroll",()=>{const y=scrollY;ly.forEach((e,i)=>e.style.transform=`translateY(${-Math.min(y*k[i],90)}px)`);
-  document.body.classList.add("gust");clearTimeout(gt);gt=setTimeout(()=>document.body.classList.remove("gust"),900)},{passive:true});
-})();
-// kelopak bunga
-const pt=$("#petals");
-for(let i=0;i<16;i++){const e=document.createElement("i");e.className="petal";e.style.left=Math.random()*100+"%";e.style.setProperty("--dx",(Math.random()*120-60)+"px");e.style.animationDuration=(9+Math.random()*9)+"s";e.style.animationDelay=(-Math.random()*14)+"s";e.style.opacity=.35+Math.random()*.4;pt.appendChild(e)}
 
 // audio
 const au=new Audio();au.loop=true;if(CFG.music)au.src=CFG.music;
@@ -404,7 +401,7 @@ $("#openBtn").onclick=()=>{
   document.body.classList.add("opened");
   document.body.classList.remove("lock");scrollTo(0,0);
   if(CFG.music){au.play().then(()=>$("#mus").classList.add("on")).catch(()=>{})}
-  setTimeout(()=>{$("#cover").style.display="none"},350);
+  setTimeout(()=>{$("#cover").style.display="none"},3800);
 };
 
 // muncul saat scroll
@@ -426,37 +423,53 @@ $("#rSend").onclick=()=>{
 };
 </script>
 <script>
-/* bunga realistis: kelopak berlapis, gradasi, urat daun */
+/* ===== ANIMASI: lapisan pembuka + latar 3D parallax ===== */
 (function(){
- const R=(a,b)=>a+Math.random()*(b-a);
- const C={red:["#5e0c1e","#b3283f","#e57a84"],pink:["#b85470","#e99aae","#fde3e4"],org:["#b94a18","#ee8a45","#fcd391"],yel:["#b98a22","#f1cc72","#fff1cc"]};
- let d='<filter id="wob" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>';
- for(const k in C){const[a,b,c]=C[k];d+=`<radialGradient id="pg-${k}" cx=".5" cy="1" r="1.05"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient><radialGradient id="pi-${k}" cx=".5" cy="1" r="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`}
- d+='<linearGradient id="lg"><stop offset="0" stop-color="#2f4a2a"/><stop offset="1" stop-color="#86a45a"/></linearGradient><linearGradient id="lo"><stop offset="0" stop-color="#7a3416"/><stop offset="1" stop-color="#e0914a"/></linearGradient>';
- document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${d}</defs></svg>`);
- const pet=(L,w,f)=>`<path d="M0 0C${-w*.9} ${-L*.2} ${-w*1.15} ${-L*.8} ${-w*.4} ${-L*.97}Q${-w*.1} ${-L*1.06} 0 ${-L*1.02}Q${w*.1} ${-L*1.06} ${w*.4} ${-L*.97}C${w*1.15} ${-L*.8} ${w*.9} ${-L*.2} 0 0Z" fill="${f}" stroke="rgba(255,255,255,.22)" stroke-width=".6"/><path d="M0 0L0 ${-L*.75}" stroke="rgba(60,0,10,.2)" stroke-width="${L*.02+.4}" fill="none"/>`;
- const peony=(x,y,r,k)=>{let s=`<g transform="translate(${x} ${y}) rotate(${R(0,360)})" filter="url(#wob)">`;
-  [[9,1,.44,'pg'],[8,.76,.42,'pg'],[7,.54,.4,'pi'],[6,.26,.4,'pi']].forEach(([n,m,w,g],j)=>{
-   if(j==3)for(let i=0;i<16;i++){const a=i*Math.PI/8;s+=`<circle cx="${Math.sin(a)*r*.17}" cy="${-Math.cos(a)*r*.17}" r="${r*.028}" fill="#f2c230"/>`}
-   for(let i=0;i<n;i++){const L=r*m*R(.92,1.08);s+=`<g transform="rotate(${i*360/n+j*17+R(-8,8)})">${pet(L,L*w,`url(#${g}-${k})`)}</g>`}});
-  return s+`<circle r="${r*.05}" fill="#8c1d30" opacity=".6"/></g>`};
- const bloom=(x,y,r,k)=>{let s=`<g transform="translate(${x} ${y}) rotate(${R(0,72)})">`;for(let i=0;i<5;i++)s+=`<g transform="rotate(${i*72})">${pet(r,r*.55,`url(#pg-${k})`)}</g>`;return s+`<circle r="${r*.14}" fill="#e8b84a"/></g>`};
- const leaf=(x,y,rot,l,o)=>{const w=l*.28;return `<g transform="translate(${x} ${y}) rotate(${rot})"><path d="M0 0C${l*.2} ${-w*1.2} ${l*.7} ${-w*1.1} ${l} 0C${l*.7} ${w*1.1} ${l*.2} ${w*1.2} 0 0Z" fill="url(#${o?'lo':'lg'})" stroke="rgba(30,40,20,.4)" stroke-width=".7"/><path d="M0 0Q${l*.5} ${-l*.03} ${l*.96} 0M${l*.25} 0L${l*.45} ${-w*.7}M${l*.25} 0L${l*.45} ${w*.7}M${l*.5} 0L${l*.7} ${-w*.6}M${l*.5} 0L${l*.7} ${w*.6}" stroke="rgba(255,255,255,.28)" stroke-width=".8" fill="none"/></g>`};
- const sprig=(x,y,rot,l)=>{let s=`<g transform="translate(${x} ${y}) rotate(${rot})" opacity=".45"><path d="M0 0Q${l*.5} ${-l*.1} ${l} 0" stroke="#c4a67f" stroke-width="1.5" fill="none"/>`;for(let i=1;i<6;i++){const px=l*i/6;[-1,1].forEach(sd=>s+=`<ellipse cx="${px}" cy="${sd*l*.05}" rx="${l*.08}" ry="${l*.035}" fill="#cdb48f" transform="rotate(${sd*35} ${px} 0)"/>`)}return s+'</g>'};
- const cl=(w,h,fl)=>{let s='';for(let i=0;i<3;i++)s+=sprig(R(0,w*.5),R(h*.2,h*.8),R(-70,70),w*.45);
-  fl.forEach(([x,y])=>{for(let i=0;i<6;i++)s+=leaf(x,y,R(-180,180),R(.2,.33)*w,Math.random()<.3)});
-  fl.forEach(([x,y,r,k])=>s+=r>34?peony(x,y,r,k):bloom(x,y,r,k));
-  return `<svg viewBox="0 0 ${w} ${h}">${s}</svg>`};
- const put=(id,w,h,f)=>document.getElementById(id).innerHTML=cl(w,h,f);
- put("fTR",330,300,[[215,120,98,"red"],[300,60,56,"pink"],[120,60,48,"yel"],[300,190,40,"org"],[170,225,30,"pink"]]);
- put("fTL",260,220,[[95,75,70,"pink"],[185,38,34,"yel"],[40,150,36,"org"],[165,130,26,"red"]]);
- put("fBL",220,330,[[75,215,80,"pink"],[130,110,44,"org"],[55,300,46,"red"],[160,290,28,"yel"],[40,120,30,"pink"]]);
- put("fBR",150,180,[[85,60,44,"org"],[60,135,36,"red"],[120,125,26,"yel"]]);
- /* bunga di dasar pemandangan */
- const ly=document.querySelectorAll('#bg .ly')[2];
- if(ly){ly.querySelectorAll(':scope > circle').forEach(c=>c.remove());let s='';const ks=Object.keys(C);
-  for(let i=0;i<16;i++){const x=R(10,470),y=R(752,796),r=R(13,22);s+=leaf(x,y+8,R(-170,-10),r*2.2,Math.random()<.2)+(i%3?bloom(x,y,r*.8,ks[i%4]):peony(x,y,r,ks[i%4]))}
-  ly.insertAdjacentHTML('beforeend',s)}
+const R=(a,b)=>a+Math.random()*(b-a),L=CFG.layers||{},bg=$("#bg"),iv=$("#iv");
+/* --- Lapisan 1: hutan burgundy + wayang emas --- */
+const fol=()=>{let s="";["#2a050e","#430a1a","#5c1024","#741a30","#8b2a40","#a13c52"].forEach((c,k)=>{for(let i=0;i<30;i++)s+=`<circle cx="${R(-20,260)}" cy="${R(-30,1030)}" r="${R(30,72)-k*3}" fill="${c}"/>`});
+ for(let i=0;i<220;i++)s+=`<ellipse rx="${R(7,13)}" ry="${R(2.5,4.5)}" fill="${["#b5495e","#8b2a40","#c76477"][i%3]}" opacity=".55" transform="translate(${R(-10,250)} ${R(0,1000)}) rotate(${R(0,180)})"/>`;return s};
+const gun=()=>{let f="",o="";for(let j=0;j<6;j++){const y=395-j*38,w=24-j*1.6;f+=`M100 ${y}q${-w} -10 ${-w*.9} -30q${w*.2} -14 ${w*.8} -6M100 ${y}q${w} -10 ${w*.9} -30q${-w*.2} -14 ${-w*.8} -6`}
+ for(let j=0;j<4;j++)o+=`M36 ${350-j*42}q12 -16 0 -30M164 ${350-j*42}q-12 -16 0 -30`;
+ return `<svg viewBox="0 0 200 420"><defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe9a0"/><stop offset=".45" stop-color="#c8963a"/><stop offset=".75" stop-color="#f3d06f"/><stop offset="1" stop-color="#9a6a1c"/></linearGradient></defs><path d="M100 0C112 38 150 70 165 130C190 200 196 300 186 420H14C4 300 10 200 35 130C50 70 88 38 100 0Z" fill="url(#gd)" stroke="#7a5314" stroke-width="2"/><path d="M100 18C110 48 142 76 154 130C176 200 180 300 172 410H28C20 300 24 200 46 130C58 76 90 48 100 18Z" fill="none" stroke="#6b4510" stroke-width="1.6" stroke-dasharray="2 4"/><path d="M62 420V262Q62 178 100 156Q138 178 138 262V420Z" fill="#4a0f1d" opacity=".9" stroke="#6b4510" stroke-width="2"/><path d="${o}" fill="none" stroke="#6b4510" stroke-width="2" stroke-linecap="round"/><path d="${f}M100 150V420" fill="none" stroke="#f0cf72" stroke-width="2.2" stroke-linecap="round"/></svg>`};
+iv.insertAdjacentHTML("afterbegin",`<div class="fbg"></div><div class="fo l"><svg viewBox="0 0 240 1000" preserveAspectRatio="none">${fol()}</svg></div><div class="fo r"><svg viewBox="0 0 240 1000" preserveAspectRatio="none">${fol()}</svg></div><div class="wyw a"><div class="wy">${gun()}</div></div><div class="wyw b"><div class="wy" style="animation-delay:.9s">${gun()}</div></div>`);
+if(L.intro){iv.classList.add("im");$(".fbg").style.backgroundImage=`url(${L.intro})`}
+
+/* --- Lapisan 2: latar Merapi, Joglo, pohon, mawar --- */
+const Ly=(c,z,b)=>`<div class="ly ${c}" style="--z:${z}"><svg viewBox="0 0 480 1000" preserveAspectRatio="xMidYMax slice">${b}</svg></div>`;
+let mt=`<defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#e6d4b4"/></linearGradient></defs>`;
+const P=[[-60,730],[60,610],[130,540],[190,430],[222,365],[240,338],[262,362],[300,430],[350,510],[420,600],[540,730]];
+mt+=`<path d="M${P.map(p=>p.join(" ")).join("L")}Z" fill="url(#mg)" stroke="#a98d62" stroke-width="1.4"/><path d="M240 338L262 362L300 430L350 510L420 600L540 730L330 730L290 560L260 420Z" fill="#b89a6c" opacity=".16"/>`;
+let h="",c="";
+for(let k=-34;k<=34;k++){const x0=240+k*.9,y0=345+Math.abs(k)*1.6,x1=240+k*12.5+R(-6,6),y1=R(640,730);h+=`M${x0} ${y0}Q${(x0+x1)/2+R(-8,8)} ${(y0+y1)/2} ${x1} ${y1}`}
+for(let i=0;i<260;i++){const y=R(360,720),w=(y-338)*.74;c+=`M${240+R(-w,w)} ${y}l${R(-6,6)} ${R(6,14)}`}
+mt+=`<path d="${h}" stroke="#a98d62" stroke-width=".7" fill="none" opacity=".7"/><path d="${c}" stroke="#b59a70" stroke-width=".5" fill="none" opacity=".55"/>`;
+mt+=`<g fill="#fff"><ellipse class="pf" cx="244" cy="326" rx="26" ry="13"/><ellipse class="pf" style="animation-delay:-3s" cx="238" cy="326" rx="22" ry="11"/><ellipse class="pf" style="animation-delay:-6s" cx="248" cy="326" rx="28" ry="14"/></g>`;
+mt+=`<path d="M-20 770Q120 712 240 745T520 725V1000H-20Z" fill="#eadbbd" stroke="#b79d72" stroke-width="1"/>`;
+let jg=`<defs><pattern id="tl" width="7" height="5" patternUnits="userSpaceOnUse"><path d="M0 4.5H7" stroke="#3a0b16" stroke-width=".9"/></pattern><linearGradient id="rf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b5594f"/><stop offset="1" stop-color="#6b1a2d"/></linearGradient><radialGradient id="gw"><stop offset="0" stop-color="#fff0b8"/><stop offset="1" stop-color="#e58a35"/></radialGradient></defs><path d="M-20 884Q240 858 500 884V1000H-20Z" fill="#efe1c6" stroke="#b79d72" stroke-width="1"/><g fill="#4a0b1c"><circle cx="70" cy="866" r="26"/><circle cx="104" cy="876" r="20"/><circle cx="410" cy="866" r="26"/><circle cx="376" cy="876" r="20"/></g><rect x="116" y="866" width="248" height="14" fill="#5a3a2a"/><rect x="122" y="806" width="236" height="62" fill="#2e120e"/><rect class="lt" x="134" y="812" width="212" height="52" fill="url(#gw)"/><g fill="#2a0f0c">${[0,1,2,3,4,5].map(i=>`<rect x="${122+i*45.6}" y="806" width="9" height="62"/>`).join("")}</g><path d="M134 838H346M134 822H346" stroke="#7a3a1c" stroke-width="1" opacity=".6"/><path d="M164 880H316V888H156Z" fill="#c9b690"/><ellipse class="lt" cx="240" cy="886" rx="120" ry="10" fill="#ffcf7a" opacity=".35"/>`;
+["M66 814Q240 796 414 814L368 770H112Z","M128 772H352L322 730H158Z","M176 732H304L272 692H208Z"].forEach(d=>jg+=`<path d="${d}" fill="url(#rf)" stroke="#3a0b16" stroke-width="1.6"/><path d="${d}" fill="url(#tl)"/>`);
+jg+=`<path d="M112 770H368M158 730H322M208 692H272" stroke="#c2a15b" stroke-width="2"/><path d="M240 662L246 692H234Z" fill="#c2a15b"/>`;
+[[150,822,-1],[330,822,-2],[240,800,-.5]].forEach(([x,y,d])=>jg+=`<circle class="lt" cx="${x}" cy="${y}" r="14" fill="#ffd27a" opacity=".5" style="animation-delay:${d}s"/>`);
+const tree=(x,top,s,w)=>{let g=`<g class="tr" style="--s:${s}s;--a:1deg;transform-origin:${x}px 1000px"><path d="M${x} 1010Q${x-14} ${(1000+top)/2} ${x+8} ${top}" stroke="#3a0814" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+ ["#2f0612","#3d0919","#4a0e20"].forEach(c=>{for(let i=0;i<7;i++)g+=`<circle cx="${x+R(-70,70)}" cy="${top+R(-50,70)}" r="${R(22,46)}" fill="${c}"/>`});return g+"</g>"};
+const tr=tree(445,470,8,12)+tree(505,330,10,16)+tree(380,650,7,8);
+const G=[["#5a0b1d","#b02a42","#e47f8b"],["#b9607c","#f0aebd","#fde6e8"],["#7d1730","#c24057","#f0a3ae"]];
+let rs=`<defs>${G.map((g,i)=>`<radialGradient id="r${i}" cx=".5" cy="1" r="1.1"><stop offset="0" stop-color="${g[0]}"/><stop offset=".55" stop-color="${g[1]}"/><stop offset="1" stop-color="${g[2]}"/></radialGradient>`).join("")}</defs>`;
+const leaf=(x,y,a,l)=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 0C${l*.25} ${-l*.3} ${l*.75} ${-l*.28} ${l} 0C${l*.75} ${l*.28} ${l*.25} ${l*.3} 0 0Z" fill="${Math.random()<.5?"#4f5c2c":"#6a7438"}" stroke="rgba(25,35,10,.5)" stroke-width=".7"/><path d="M0 0H${l*.9}" stroke="rgba(255,255,255,.3)" stroke-width=".8"/></g>`;
+const rose=(x,y,r,k)=>{let s=`<g transform="translate(${x} ${y}) rotate(${R(0,360)})">`;[[1,8],[.72,7],[.48,6],[.26,5]].forEach(([m,n],j)=>{for(let i=0;i<n;i++)s+=`<ellipse cy="${-r*m*.52}" rx="${r*m*.46}" ry="${r*m*.58}" fill="url(#r${k})" stroke="rgba(60,0,15,.35)" stroke-width=".6" transform="rotate(${i*360/n+j*21})"/>`});return s+"</g>"};
+[[-10,190],[290,490]].forEach(([a,b])=>{let l="",q=[];for(let i=0;i<14;i++){const x=R(a,b),y=R(895,1010);l+=leaf(x,y,R(-170,-10),R(34,60))+leaf(x,y,R(-170,-10),R(30,50));q.push([y,rose(x,y,R(16,34),i%3)])}
+ rs+=l+q.sort((m,n)=>m[0]-n[0]).map(e=>e[1]).join("")});
+if(L.bg)bg.innerHTML=`<div class="ly" style="--z:1.1"><img src="${L.bg}" alt=""></div>`;
+else bg.innerHTML=Ly("",1,"")+Ly("",1.06,mt)+'<div class="mist" style="top:46%"></div>'+Ly("",1.12,jg)+'<div class="mist" style="top:66%;animation-duration:34s"></div>'+Ly("",1.2,tr)+Ly("",1.28,rs);
+bg.firstChild.querySelector("svg")&&0;
+/* burung, kupu-kupu pink */
+for(let i=0;i<6;i++){const b=document.createElement("div"),z=R(.6,1.1);b.className="bird";b.style.cssText=`top:${R(6,40)}%;--t:${R(22,40)}s;--dl:${-R(0,30)}s`;
+ b.innerHTML=`<svg width="${34*z}" height="${16*z}" viewBox="0 0 34 16"><path d="M1 12Q9 -2 17 11Q25 -2 33 12" fill="none" stroke="#7a1f33" stroke-width="2.4" stroke-linecap="round"/></svg>`;b.firstChild.style.animationDelay=-R(0,.5)+"s";bg.appendChild(b)}
+const bf=document.createElement("div");bf.className="bf";
+bf.innerHTML=`<svg width="30" height="24" viewBox="0 0 30 24"><path class="wg" d="M15 12C10 0 0 2 2 11C3 17 10 16 15 12Z" fill="#f2a2b8" stroke="#b8475e" stroke-width=".8"/><path class="wg r" d="M15 12C20 0 30 2 28 11C27 17 20 16 15 12Z" fill="#f2a2b8" stroke="#b8475e" stroke-width=".8"/><rect x="14.4" y="8" width="1.2" height="9" rx=".6" fill="#5a1a28"/></svg>`;bg.appendChild(bf);
+/* parallax saat scroll */
+const ly=[...bg.querySelectorAll(".ly")];let gt;
+addEventListener("scroll",()=>{const y=scrollY;ly.forEach((e,i)=>e.style.transform=`translateY(${-Math.min(y*i*.03,90)}px)`);document.body.classList.add("gust");clearTimeout(gt);gt=setTimeout(()=>document.body.classList.remove("gust"),900)},{passive:true});
 })();
 </script>
 
