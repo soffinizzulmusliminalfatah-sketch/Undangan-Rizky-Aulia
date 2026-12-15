@@ -378,6 +378,20 @@ body.opened #hero .a1{animation:floatIn 1.4s 7s both cubic-bezier(.2,.7,.2,1),bo
 body.opened #hero .a2{animation:floatIn 1.5s 7.6s both cubic-bezier(.2,.7,.2,1),bob 8s 9.1s ease-in-out infinite,glow 4s 9.2s ease-in-out infinite}
 body.opened #hero .a3{animation:floatIn 1.4s 8.2s both cubic-bezier(.2,.7,.2,1),bob 8s 9.6s ease-in-out infinite}
 body.opened #hero .a4{animation:floatIn 1.4s 8.8s both cubic-bezier(.2,.7,.2,1)}
+
+/* ====== POSISI HERO: teks tetap seperti asli; foto tepat di depan joglo, tanggal di bawah foto ====== */
+/* --k = ukuran 1 satuan gambar latar (viewBox 480 lebar) dalam px, mengikuti cara latar di-skala */
+#hero{--k:max(calc(min(100vw,480px)/480),calc(.64*100vh/560));height:100vh;min-height:0;padding-bottom:0}
+@supports (height:100svh){#hero{--k:max(calc(min(100vw,480px)/480),calc(.64*100svh/560));height:100svh}}
+#hero .hp{position:absolute;left:0;right:0;bottom:calc(var(--k)*152 - 42px);display:flex;flex-direction:column;align-items:center;z-index:2;pointer-events:none}
+#hero .hp .arch{--aw:calc(var(--k)*180);width:var(--aw);height:calc(var(--k)*250);margin:0;flex:none;border-radius:calc(var(--aw)/2) calc(var(--aw)/2) 10px 10px}
+#hero .hp .arch .ph{border-radius:calc(var(--aw)/2 - 11px) calc(var(--aw)/2 - 11px) 4px 4px}
+#hero .hp .d{margin-top:8px;height:32px;line-height:32px;padding:0 20px;white-space:nowrap;border-radius:30px;
+ background:rgba(255,250,238,.88);box-shadow:0 4px 12px -6px rgba(74,15,29,.55);text-shadow:none;opacity:0;font-size:.9rem}
+body.opened #hero .hp .d.a3{animation:floatIn 1.4s 9.4s both cubic-bezier(.2,.7,.2,1)}
+/* "THE WEDDING OF" dinaikkan ke area lapang di atas pohon supaya mudah dibaca */
+#hero .hero-t .t{position:relative;top:-10svh;top:-10vh;top:-10svh;font-weight:600;letter-spacing:.28em;padding-left:.28em;color:#5b1424;
+ text-shadow:0 0 10px rgba(255,250,238,1),0 0 6px rgba(255,250,238,1),0 0 3px rgba(255,250,238,1)}
 </style>
 </head>
 <body class="lock">
@@ -404,9 +418,11 @@ body.opened #hero .a4{animation:floatIn 1.4s 8.8s both cubic-bezier(.2,.7,.2,1)}
   <div class="hero-t">
    <div class="t a1">THE WEDDING OF</div>
    <h1 class="a2">Aulia &amp; Rizky</h1>
+  </div>
+  <div class="hp">
+   <div class="arch a4"><div class="ph" id="heroPh">A&amp;R</div></div>
    <div class="d a3">04 · 04 · 2027</div>
   </div>
-  <div class="arch a4"><div class="ph" id="heroPh">A&amp;R</div></div>
  </section>
 
  <!-- SALAM -->
