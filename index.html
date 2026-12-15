@@ -309,18 +309,75 @@ body.opened #hero .a4{animation:floatIn 1.3s 2.3s both cubic-bezier(.2,.7,.2,1)}
 #stg{animation:cam 20s ease-in-out infinite alternate}
 @keyframes cam{from{transform:translate3d(-12px,0,-10px) rotateY(-1.8deg)}to{transform:translate3d(12px,0,50px) rotateY(1.8deg)}}
 #bg .ly{inset:0;bottom:auto;height:100%;transform-origin:50% 50%;transform:translate3d(0,var(--sy,0px),var(--zz,0px)) scale(var(--sc,1));backface-visibility:hidden}
-#bg .ly svg{overflow:visible;animation:none!important}#bg .ly img{animation:none!important;transform:none}
-.fg svg{filter:blur(.9px) drop-shadow(0 -6px 10px rgba(60,0,15,.3))}
-.rays{background:conic-gradient(from 195deg at 82% -8%,rgba(255,236,190,0) 0deg,rgba(255,236,190,.4) 7deg,rgba(255,236,190,0) 15deg,rgba(255,236,190,.28) 27deg,rgba(255,236,190,0) 37deg,rgba(255,236,190,.34) 51deg,rgba(255,236,190,0) 63deg);mix-blend-mode:screen;animation:rayp 8s ease-in-out infinite alternate}
+#bg .ly svg{overflow:visible;animation:none}#bg .ly img{animation:none!important;transform:none}
+.rays{background:conic-gradient(from 195deg at 82% -8%,rgba(255,236,190,0) 0deg,rgba(255,236,190,.4) 7deg,rgba(255,236,190,0) 15deg,rgba(255,236,190,.28) 27deg,rgba(255,236,190,0) 37deg,rgba(255,236,190,.34) 51deg,rgba(255,236,190,0) 63deg);animation:rayp 8s ease-in-out infinite alternate}
 @keyframes rayp{from{opacity:.45}to{opacity:1}}
 .beam{background:linear-gradient(115deg,transparent 28%,rgba(255,240,200,.2) 38%,transparent 48%,rgba(255,240,200,.14) 58%,transparent 68%);mix-blend-mode:screen;animation:beam 14s ease-in-out infinite alternate;pointer-events:none}
 @keyframes beam{to{transform:translate3d(-30px,0,var(--zz)) scale(var(--sc))}}
-.fog{position:absolute;left:-30%;width:160%;height:16%;background:radial-gradient(ellipse at 50% 50%,rgba(255,248,236,.5),rgba(255,248,236,0) 70%);filter:blur(6px);animation:fogd 40s ease-in-out infinite alternate}
+.fog{position:absolute;left:-30%;width:160%;height:16%;background:radial-gradient(ellipse at 50% 50%,rgba(255,248,236,.5),rgba(255,248,236,0) 70%);animation:fogd 40s ease-in-out infinite alternate}
 @keyframes fogd{from{transform:translateX(-9%)}to{transform:translateX(9%)}}
 #fx{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 .vig{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(74,15,29,.3))}
 @media (prefers-reduced-motion:reduce){#stg,#dol,.fog,.rays,.beam{animation:none!important}}
 #hero .arch{width:196px;height:274px;margin-top:20px;border-radius:98px 98px 12px 12px}#hero .arch .ph{border-radius:90px 90px 6px 6px}
+#bg .flk svg{animation:fk 2.6s ease-in-out infinite alternate}
+#bg .sway svg{transform-origin:100% 100%;animation:sw3 8s ease-in-out infinite alternate}
+@keyframes sw3{from{transform:rotate(-.5deg)}to{transform:rotate(.6deg)}}
+body.off #stg,body.off .fog,body.off .rays,body.off #bg .flk svg,body.off #bg .sway svg,body.off .bird,body.off .bf,body.off .wg{animation-play-state:paused}
+.lite #stg,.lite .fog,.lite .rays,.lite #bg .flk svg,.lite #bg .sway svg{animation:none!important}
+</style>
+<style>
+/* ====== ADEGAN JAWA KLASIK (mengikuti gambar referensi) ====== */
+#bg>#cam{display:none}
+#jv{position:absolute;inset:0;z-index:1;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#fffaf0,#f7eedb 52%,#ecdabd)}
+#jv .jl{position:absolute;left:-14px;right:-14px;pointer-events:none;transform:translate3d(calc(var(--tx,0)*var(--d,0)*1px),calc((var(--ty,0) + var(--sy,0))*var(--d,0)*1px),0)}
+#jv .jl.t{top:0;height:44%}#jv .jl.b{bottom:-2px;height:64%}#jv .jl.f{top:0;bottom:0}
+#jv .jw,#jv .ji,#jv svg{display:block;width:100%;height:100%}#jv svg{overflow:visible}
+#jv .jw{transform-origin:calc(50% - var(--s,1)*50%) var(--oy,0%)}
+#jv .ji{opacity:0}
+body.opened #jv .ji{animation-duration:2s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.22,.7,.2,1)}
+body.opened #jv .ao{animation-name:jO;animation-delay:1.4s;animation-duration:2.2s}
+body.opened #jv .at{animation-name:jT;animation-delay:2.1s}
+body.opened #jv .am{animation-name:jM;animation-delay:2.9s;animation-duration:2.6s}
+body.opened #jv .aw{animation-name:jW;animation-delay:3.6s;animation-duration:2.3s}
+body.opened #jv .aj{animation-name:jJ;animation-delay:4.4s;animation-duration:2.4s;transform-origin:50% 100%}
+body.opened #jv .ap{animation-name:jP;animation-delay:5.3s;animation-duration:1.8s}
+body.opened #jv .af{animation-name:jF;animation-delay:5.8s;animation-duration:2.2s;transform-origin:calc(50% - var(--s,1)*50%) 100%}
+@keyframes jO{from{opacity:0;transform:translate(calc(var(--s)*-22px),-22px) scale(.94)}to{opacity:1}}
+@keyframes jT{from{opacity:0;transform:translateX(calc(var(--s)*-40px))}to{opacity:1}}
+@keyframes jM{from{opacity:0;transform:translateY(16px)}to{opacity:1}}
+@keyframes jW{from{opacity:0;transform:translateX(calc(var(--s)*-70%))}to{opacity:1}}
+@keyframes jJ{from{opacity:0;transform:translateY(6%) scale(.84)}to{opacity:1}}
+@keyframes jP{from{opacity:0;clip-path:inset(100% 0 0 0)}to{opacity:1;clip-path:inset(0)}}
+@keyframes jF{from{opacity:0;transform:scale(.7)}to{opacity:1}}
+/* gerak hidup */
+body.opened #jv .sw{animation:jS 7s 6s ease-in-out infinite alternate;will-change:transform}
+@keyframes jS{from{transform:rotate(-.7deg)}to{transform:rotate(.7deg)}}
+body.opened #jv .jfk{animation:jK 2.6s ease-in-out infinite alternate}
+@keyframes jK{0%{opacity:.6}35%{opacity:1}100%{opacity:.8}}
+#jv .jx{position:absolute;inset:0;pointer-events:none;opacity:0}
+body.opened #jv .jx{animation:jX 2.4s 4.6s both,jPl 6s 7.2s ease-in-out infinite alternate}
+@keyframes jX{to{opacity:1}}@keyframes jPl{from{opacity:1}to{opacity:.55}}
+#jv .jrays{background:conic-gradient(from 168deg at 50% -4%,transparent 0,rgba(236,196,106,.2) 6deg,transparent 14deg,rgba(236,196,106,.14) 24deg,transparent 33deg,rgba(236,196,106,.18) 44deg,transparent 54deg)}
+#jv .jg{background:radial-gradient(ellipse 62% 20% at 50% 84%,rgba(255,205,110,.6),transparent 70%)}
+#jv .jmist{position:absolute;left:-30%;width:160%;height:14%;top:56%;background:radial-gradient(ellipse,rgba(255,248,236,.6),transparent 70%);animation:jD 30s ease-in-out infinite alternate}
+@keyframes jD{to{transform:translateX(10%)}}
+#jv .jsheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,240,190,.3) 50%,transparent 60%);transform:translateX(-120%)}
+body.opened #jv .jsheen{animation:jH 10s 9s ease-in-out infinite}
+@keyframes jH{0%{transform:translateX(-120%)}35%,100%{transform:translateX(120%)}}
+#jv .jmar{position:absolute;inset:0;z-index:9;background:radial-gradient(ellipse at 50% 60%,#5a0c1f,#1f040b)}
+body.opened #jv .jmar{animation:jR 2.2s .9s both ease-in-out}
+@keyframes jR{to{opacity:0;visibility:hidden}}
+body.off #jv *{animation-play-state:paused!important}
+.lite #jv .sw{animation:none!important;will-change:auto}
+@media (prefers-reduced-motion:reduce){#jv .ji{opacity:1!important;transform:none!important;clip-path:none!important}#jv .jx{opacity:1!important}#jv .jmar{display:none}}
+/* teks muncul SETELAH semua ornamen; posisi mengikuti referensi */
+#hero{padding-top:21svh}
+#hero .arch{margin-top:56svh}
+body.opened #hero .a1{animation:floatIn 1.4s 7s both cubic-bezier(.2,.7,.2,1),bob 8s 8.4s ease-in-out infinite}
+body.opened #hero .a2{animation:floatIn 1.5s 7.6s both cubic-bezier(.2,.7,.2,1),bob 8s 9.1s ease-in-out infinite,glow 4s 9.2s ease-in-out infinite}
+body.opened #hero .a3{animation:floatIn 1.4s 8.2s both cubic-bezier(.2,.7,.2,1),bob 8s 9.6s ease-in-out infinite}
+body.opened #hero .a4{animation:floatIn 1.4s 8.8s both cubic-bezier(.2,.7,.2,1)}
 </style>
 </head>
 <body class="lock">
@@ -450,7 +507,7 @@ $("#openBtn").onclick=()=>{
   document.body.classList.add("opened");
   document.body.classList.remove("lock");scrollTo(0,0);
   if(CFG.music){au.play().then(()=>$("#mus").classList.add("on")).catch(()=>{})}
-  setTimeout(()=>{$("#cover").style.display="none"},2000);
+  setTimeout(()=>{$("#cover").remove()},2000);
 };
 
 // muncul saat scroll
@@ -476,8 +533,8 @@ $("#rSend").onclick=()=>{
 (function(){
 const R=(a,b)=>a+Math.random()*(b-a),L=CFG.layers||{},bg=$("#bg"),iv=$("#iv");
 /* --- Lapisan 1: hutan burgundy + wayang emas --- */
-const fol=()=>{let s="";["#2a050e","#430a1a","#5c1024","#741a30","#8b2a40","#a13c52"].forEach((c,k)=>{for(let i=0;i<30;i++)s+=`<circle cx="${R(-20,260)}" cy="${R(-30,1030)}" r="${R(30,72)-k*3}" fill="${c}"/>`});
- for(let i=0;i<220;i++)s+=`<ellipse rx="${R(7,13)}" ry="${R(2.5,4.5)}" fill="${["#b5495e","#8b2a40","#c76477"][i%3]}" opacity=".55" transform="translate(${R(-10,250)} ${R(0,1000)}) rotate(${R(0,180)})"/>`;return s};
+const fol=()=>{let s="";["#2a050e","#430a1a","#5c1024","#741a30","#8b2a40","#a13c52"].forEach((c,k)=>{for(let i=0;i<20;i++)s+=`<circle cx="${R(-20,260)}" cy="${R(-30,1030)}" r="${R(30,72)-k*3}" fill="${c}"/>`});
+ for(let i=0;i<110;i++)s+=`<ellipse rx="${R(7,13)}" ry="${R(2.5,4.5)}" fill="${["#b5495e","#8b2a40","#c76477"][i%3]}" opacity=".55" transform="translate(${R(-10,250)} ${R(0,1000)}) rotate(${R(0,180)})"/>`;return s};
 const gun=()=>{let f="",o="";for(let j=0;j<6;j++){const y=395-j*38,w=24-j*1.6;f+=`M100 ${y}q${-w} -10 ${-w*.9} -30q${w*.2} -14 ${w*.8} -6M100 ${y}q${w} -10 ${w*.9} -30q${-w*.2} -14 ${-w*.8} -6`}
  for(let j=0;j<4;j++)o+=`M36 ${350-j*42}q12 -16 0 -30M164 ${350-j*42}q-12 -16 0 -30`;
  return `<svg viewBox="0 0 200 420"><defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe9a0"/><stop offset=".45" stop-color="#c8963a"/><stop offset=".75" stop-color="#f3d06f"/><stop offset="1" stop-color="#9a6a1c"/></linearGradient></defs><path d="M100 0C112 38 150 70 165 130C190 200 196 300 186 420H14C4 300 10 200 35 130C50 70 88 38 100 0Z" fill="url(#gd)" stroke="#7a5314" stroke-width="2"/><path d="M100 18C110 48 142 76 154 130C176 200 180 300 172 410H28C20 300 24 200 46 130C58 76 90 48 100 18Z" fill="none" stroke="#6b4510" stroke-width="1.6" stroke-dasharray="2 4"/><path d="M62 420V262Q62 178 100 156Q138 178 138 262V420Z" fill="#4a0f1d" opacity=".9" stroke="#6b4510" stroke-width="2"/><path d="${o}" fill="none" stroke="#6b4510" stroke-width="2" stroke-linecap="round"/><path d="${f}M100 150V420" fill="none" stroke="#f0cf72" stroke-width="2.2" stroke-linecap="round"/></svg>`};
@@ -489,57 +546,60 @@ const Ly=(c,z,b)=>`<div class="ly ${c}" style="--z:${z}"><svg viewBox="0 0 480 1
 const P0=900;
 const range=(y,amp,sd,fill,op)=>{let d=`M-40 ${y+90}`;for(let x=-40;x<=520;x+=22)d+=`L${x} ${y-amp*(Math.sin(x/65+sd)*.5+.5)-R(0,amp*.3)}`;return `<path d="${d}L520 1300L-40 1300Z" fill="${fill}" opacity="${op}"/>`};
 const far=range(650,80,1,"#d2b0a4",.8)+range(700,60,3.4,"#c4979a",.9);
-let mt=`<defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3e0c8"/><stop offset=".55" stop-color="#d2b394"/><stop offset="1" stop-color="#8f6a5e"/></linearGradient><filter id="bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter></defs><g transform="translate(0 40)">`;
+let mt=`<defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3e0c8"/><stop offset=".55" stop-color="#d2b394"/><stop offset="1" stop-color="#8f6a5e"/></linearGradient><radialGradient id="sm"><stop offset="0" stop-color="#fff8ee" stop-opacity=".85"/><stop offset="1" stop-color="#fff8ee" stop-opacity="0"/></radialGradient></defs><g transform="translate(0 40)">`;
 const PK=[[-60,730],[60,612],[130,540],[190,432],[222,366],[240,338],[262,362],[300,432],[350,512],[420,602],[540,730]];
 mt+=`<path d="M${PK.map(p=>[p[0],p[1]+R(-3,3)].join(" ")).join("L")}Z" fill="url(#mg)" stroke="#b79d80" stroke-width="1.2"/><path d="M240 338L262 362L300 432L350 512L420 602L540 730L360 730L330 600L292 470L262 380Z" fill="#6b3f4c" opacity=".45"/>`;
 let rv="",ht="";
 for(let k=0;k<18;k++){const x0=240+R(-12,12),y0=352+R(0,26),x1=x0+(k-9)*R(17,24),y1=R(600,730),d=`M${x0} ${y0}Q${(x0+x1)/2+R(-14,14)} ${(y0+y1)/2} ${x1} ${y1}`;rv+=`<path d="${d}" stroke="#7a5446" stroke-opacity=".65" stroke-width="${R(1.2,3)}" fill="none"/><path d="${d}" transform="translate(2.5 0)" stroke="#fff7e6" stroke-opacity=".55" stroke-width="1" fill="none"/>`}
-for(let i=0;i<240;i++){const y=R(360,720),w=(y-338)*.74;ht+=`M${240+R(-w,w)} ${y}l${R(-6,6)} ${R(6,14)}`}
+for(let i=0;i<90;i++){const y=R(360,720),w=(y-338)*.74;ht+=`M${240+R(-w,w)} ${y}l${R(-6,6)} ${R(6,14)}`}
 mt+=rv+`<path d="${ht}" stroke="#b59a70" stroke-width=".5" fill="none" opacity=".4"/>`;
-for(let i=0;i<70;i++){const y=R(650,735),w=(y-338)*.72;mt+=`<circle cx="${240+R(-w,w)}" cy="${y}" r="${R(9,20)}" fill="#5b2a35" opacity="${R(.25,.6)}"/>`}
-mt+=`<g filter="url(#bl)" fill="#fff8ee"><ellipse class="pf" cx="246" cy="326" rx="36" ry="18"/><ellipse class="pf" style="animation-delay:-3s" cx="236" cy="326" rx="30" ry="15"/><ellipse class="pf" style="animation-delay:-6s" cx="250" cy="326" rx="40" ry="20"/></g></g>`;
+for(let i=0;i<36;i++){const y=R(650,735),w=(y-338)*.72;mt+=`<circle cx="${240+R(-w,w)}" cy="${y}" r="${R(9,20)}" fill="#5b2a35" opacity="${R(.25,.6)}"/>`}
+mt+=`<ellipse cx="246" cy="312" rx="40" ry="24" fill="url(#sm)"/><ellipse cx="238" cy="290" rx="34" ry="20" fill="url(#sm)"/><ellipse cx="252" cy="270" rx="30" ry="18" fill="url(#sm)"/></g>`;
 let hl=`<path d="M-60 800Q80 730 220 770T520 760V1300H-60Z" fill="#e3c6b8"/><path d="M-60 850Q140 800 300 838T560 805V1300H-60Z" fill="#cba79f"/>`;
 for(let i=0;i<34;i++)hl+=`<circle cx="${R(-30,510)}" cy="${R(772,832)}" r="${R(7,15)}" fill="#7a2a3a" opacity="${R(.35,.7)}"/>`;
-let jg=`<defs><pattern id="tl" width="7" height="5" patternUnits="userSpaceOnUse"><path d="M0 4.5H7" stroke="#3a0b16" stroke-width=".9"/></pattern><linearGradient id="rf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b5594f"/><stop offset="1" stop-color="#6b1a2d"/></linearGradient><radialGradient id="gw"><stop offset="0" stop-color="#fff0b8"/><stop offset="1" stop-color="#e58a35"/></radialGradient></defs><path d="M-20 884Q240 858 500 884V1300H-20Z" fill="#efe1c6" stroke="#b79d72" stroke-width="1"/><g fill="#4a0b1c"><circle cx="70" cy="866" r="26"/><circle cx="104" cy="876" r="20"/><circle cx="410" cy="866" r="26"/><circle cx="376" cy="876" r="20"/></g><rect x="116" y="866" width="248" height="14" fill="#5a3a2a"/><rect x="122" y="806" width="236" height="62" fill="#2e120e"/><rect class="lt" x="134" y="812" width="212" height="52" fill="url(#gw)"/><g fill="#2a0f0c">${[0,1,2,3,4,5].map(i=>`<rect x="${122+i*45.6}" y="806" width="9" height="62"/>`).join("")}</g><path d="M134 838H346M134 822H346" stroke="#7a3a1c" stroke-width="1" opacity=".6"/><path d="M164 880H316V888H156Z" fill="#c9b690"/><ellipse class="lt" cx="240" cy="886" rx="120" ry="10" fill="#ffcf7a" opacity=".35"/>`;
+let jg=`<defs><pattern id="tl" width="7" height="5" patternUnits="userSpaceOnUse"><path d="M0 4.5H7" stroke="#3a0b16" stroke-width=".9"/></pattern><linearGradient id="rf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b5594f"/><stop offset="1" stop-color="#6b1a2d"/></linearGradient><radialGradient id="gw"><stop offset="0" stop-color="#fff0b8"/><stop offset="1" stop-color="#e58a35"/></radialGradient></defs><path d="M-20 884Q240 858 500 884V1300H-20Z" fill="#efe1c6" stroke="#b79d72" stroke-width="1"/><g fill="#4a0b1c"><circle cx="70" cy="866" r="26"/><circle cx="104" cy="876" r="20"/><circle cx="410" cy="866" r="26"/><circle cx="376" cy="876" r="20"/></g><rect x="116" y="866" width="248" height="14" fill="#5a3a2a"/><rect x="122" y="806" width="236" height="62" fill="#2e120e"/><rect x="134" y="812" width="212" height="52" fill="url(#gw)"/><g fill="#2a0f0c">${[0,1,2,3,4,5].map(i=>`<rect x="${122+i*45.6}" y="806" width="9" height="62"/>`).join("")}</g><path d="M134 838H346M134 822H346" stroke="#7a3a1c" stroke-width="1" opacity=".6"/><path d="M164 880H316V888H156Z" fill="#c9b690"/><ellipse cx="240" cy="886" rx="120" ry="10" fill="#ffcf7a" opacity=".35"/>`;
 ["M66 814Q240 796 414 814L368 770H112Z","M128 772H352L322 730H158Z","M176 732H304L272 692H208Z"].forEach(d=>jg+=`<path d="${d}" fill="url(#rf)" stroke="#3a0b16" stroke-width="1.6"/><path d="${d}" fill="url(#tl)"/>`);
 jg+=`<path d="M112 770H368M158 730H322M208 692H272" stroke="#c2a15b" stroke-width="2"/><path d="M240 662L246 692H234Z" fill="#c2a15b"/>`;
-[[150,822,-1],[330,822,-2],[240,800,-.5]].forEach(([x,y,d])=>jg+=`<circle class="lt" cx="${x}" cy="${y}" r="14" fill="#ffd27a" opacity=".5" style="animation-delay:${d}s"/>`);
-const tree=(x,top,s,w)=>{let g=`<g class="tr" style="--s:${s}s;--a:1deg;transform-origin:${x}px 1000px"><path d="M${x} 1100Q${x-14} ${(1000+top)/2} ${x+8} ${top}" stroke="#2f0612" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
- for(let i=0;i<30;i++)g+=`<circle cx="${x+R(-72,72)}" cy="${top+R(-60,80)}" r="${R(18,36)}" fill="${["#2f0612","#3d0919","#4a0e20"][i%3]}"/>`;
- for(let i=0;i<22;i++)g+=`<circle cx="${x+R(-70,40)}" cy="${top+R(-62,40)}" r="${R(9,20)}" fill="#7a2036" opacity=".75"/>`;
- for(let i=0;i<16;i++)g+=`<circle cx="${x+R(-70,30)}" cy="${top+R(-62,20)}" r="${R(4,9)}" fill="#b04a62" opacity=".5"/>`;
+[[150,822,-1],[330,822,-2],[240,800,-.5]].forEach(([x,y,d])=>jg+=`<circle cx="${x}" cy="${y}" r="14" fill="#ffd27a" opacity=".5" style="animation-delay:${d}s"/>`);
+const tree=(x,top,s,w)=>{let g=`<g><path d="M${x} 1100Q${x-14} ${(1000+top)/2} ${x+8} ${top}" stroke="#2f0612" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+ for(let i=0;i<20;i++)g+=`<circle cx="${x+R(-72,72)}" cy="${top+R(-60,80)}" r="${R(18,36)}" fill="${["#2f0612","#3d0919","#4a0e20"][i%3]}"/>`;
+ for(let i=0;i<14;i++)g+=`<circle cx="${x+R(-70,40)}" cy="${top+R(-62,40)}" r="${R(9,20)}" fill="#7a2036" opacity=".75"/>`;
+ for(let i=0;i<8;i++)g+=`<circle cx="${x+R(-70,30)}" cy="${top+R(-62,20)}" r="${R(4,9)}" fill="#b04a62" opacity=".5"/>`;
  return g+"</g>"};
 const tr=tree(445,470,8,12)+tree(505,330,10,16)+tree(380,650,7,8);
 const G=[["#5a0b1d","#b02a42","#e47f8b"],["#b9607c","#f0aebd","#fde6e8"],["#7d1730","#c24057","#f0a3ae"]];
 let rs=`<defs>${G.map((g,i)=>`<radialGradient id="r${i}" cx=".5" cy="1" r="1.1"><stop offset="0" stop-color="${g[0]}"/><stop offset=".55" stop-color="${g[1]}"/><stop offset="1" stop-color="${g[2]}"/></radialGradient>`).join("")}</defs>`;
 const RD=rs;
 const leaf=(x,y,a,l)=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 0C${l*.25} ${-l*.3} ${l*.75} ${-l*.28} ${l} 0C${l*.75} ${l*.28} ${l*.25} ${l*.3} 0 0Z" fill="${Math.random()<.5?"#4f5c2c":"#6a7438"}" stroke="rgba(25,35,10,.5)" stroke-width=".7"/><path d="M0 0H${l*.9}" stroke="rgba(255,255,255,.3)" stroke-width=".8"/></g>`;
-const rose=(x,y,r,k)=>{let s=`<g transform="translate(${x} ${y}) rotate(${R(0,360)})">`;[[1,8],[.72,7],[.48,6],[.26,5]].forEach(([m,n],j)=>{for(let i=0;i<n;i++)s+=`<ellipse cy="${-r*m*.52}" rx="${r*m*.46}" ry="${r*m*.58}" fill="url(#r${k})" stroke="rgba(60,0,15,.35)" stroke-width=".6" transform="rotate(${i*360/n+j*21})"/>`});return s+"</g>"};
-[[-10,190],[290,490]].forEach(([a,b])=>{let l="",q=[];for(let i=0;i<14;i++){const x=R(a,b),y=R(895,1050);l+=leaf(x,y,R(-170,-10),R(34,60))+leaf(x,y,R(-170,-10),R(30,50));q.push([y,rose(x,y,R(16,34),i%3)])}
+const rose=(x,y,r,k)=>{let s=`<g transform="translate(${x} ${y}) rotate(${R(0,360)})">`;[[1,7],[.68,6],[.4,5]].forEach(([m,n],j)=>{for(let i=0;i<n;i++)s+=`<ellipse cy="${-r*m*.52}" rx="${r*m*.46}" ry="${r*m*.58}" fill="url(#r${k})" stroke="rgba(60,0,15,.35)" stroke-width=".6" transform="rotate(${i*360/n+j*21})"/>`});return s+"</g>"};
+[[-10,190],[290,490]].forEach(([a,b])=>{let l="",q=[];for(let i=0;i<9;i++){const x=R(a,b),y=R(895,1050);l+=leaf(x,y,R(-170,-10),R(34,60))+leaf(x,y,R(-170,-10),R(30,50));q.push([y,rose(x,y,R(16,34),i%3)])}
  rs+=l+q.sort((m,n)=>m[0]-n[0]).map(e=>e[1]).join("")});
+const LITE=(navigator.deviceMemory||8)<=4||(navigator.hardwareConcurrency||8)<=4;if(LITE)document.body.classList.add("lite");
 document.body.insertAdjacentHTML("beforeend",`<svg width="0" height="0" style="position:absolute">${RD}</svg>`);
+const halo=`<g transform="translate(0 50)"><g fill="#ffd27a"><circle cx="150" cy="822" r="22" opacity=".45"/><circle cx="330" cy="822" r="22" opacity=".45"/><circle cx="240" cy="800" r="20" opacity=".4"/></g><ellipse cx="240" cy="886" rx="120" ry="12" fill="#ffcf7a" opacity=".3"/></g>`;
 const S=b=>`<svg viewBox="0 0 480 1000" preserveAspectRatio="xMidYMax slice">${b}</svg>`;
 const Z=(c,z,h)=>`<div class="ly ${c}" data-k="${((z+700)/760*.12).toFixed(3)}" style="--sc:${(P0-z)/P0};--zz:${z}px">${h}</div>`;
 const fog=(t,d)=>`<div class="fog" style="top:${t}%;animation-duration:${d}s"></div>`;
 bg.innerHTML=`<div id="cam"><div id="dol"><div id="stg">`+
- (L.bg?Z("",-300,`<img src="${L.bg}" alt="">`):Z("rays",-620,"")+Z("",-520,S(far))+Z("",-380,S(mt))+Z("",-330,fog(52,46)+fog(60,38))+Z("",-250,S(hl))+Z("",-140,S(`<g transform="translate(0 50)">${jg}</g>`))+Z("",-100,fog(82,44))+Z("",-40,S(tr)))+
- Z("beam",20,"")+Z("fg",50,S(rs))+`</div></div></div><canvas id="fx"></canvas><div class="vig"></div>`;
+ (L.bg?Z("",-300,`<img src="${L.bg}" alt="">`):Z("rays",-450,"")+Z("",-380,S(far))+Z("",-280,S(mt))+Z("",-240,fog(55,46))+Z("",-190,S(hl))+Z("",-110,S(jg))+Z("flk",-109,S(halo))+Z("",-80,fog(82,44))+Z("sway",-30,S(tr)))+
+ Z("fg",40,S(rs))+`</div></div></div><canvas id="fx"></canvas><div class="vig"></div>`;
 /* partikel: debu emas + kelopak jatuh */
 (function(){const cv=$("#fx"),cx=cv.getContext("2d"),ps=[];let W,H;const fit=()=>{W=cv.width=bg.clientWidth;H=cv.height=bg.clientHeight};fit();addEventListener("resize",fit);
-for(let i=0;i<48;i++)ps.push({t:i%3==0?1:0,x:R(0,1),y:R(0,1),z:R(.3,1),a:R(0,6.28),r:R(0,6.28)});
-if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-(function f(t){cx.clearRect(0,0,W,H);if(document.body.classList.contains("opened"))ps.forEach(p=>{
- p.x+=(Math.sin(t/1300+p.a)*.35+.18)*p.z/W*1.6*60/60;p.y+=(p.t?(.35+p.z*.7):-(.1+p.z*.18))/H;p.r+=.02*p.z;
+let lt=0;for(let i=0;i<22;i++)ps.push({t:i%3==0?1:0,x:R(0,1),y:R(0,1),z:R(.3,1),a:R(0,6.28),r:R(0,6.28)});
+if(LITE||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+(function f(t){requestAnimationFrame(f);if(document.hidden||document.body.classList.contains("off")||t-lt<33)return;lt=t;cx.clearRect(0,0,W,H);if(document.body.classList.contains("opened"))ps.forEach(p=>{
+ p.x+=(Math.sin(t/1300+p.a)*.35+.18)*p.z/W*3.2;p.y+=2*(p.t?(.35+p.z*.7):-(.1+p.z*.18))/H;p.r+=.04*p.z;
  if(p.y>1.05)p.y=-.05;if(p.y<-.05)p.y=1.05;if(p.x>1.05)p.x=-.05;
  const x=p.x*W,y=p.y*H;cx.save();cx.translate(x,y);
  if(p.t){cx.rotate(p.r);cx.scale(1,.55+.45*Math.sin(p.r*2));cx.fillStyle=p.a>3?"rgba(160,40,62,.85)":"rgba(240,170,185,.9)";cx.beginPath();cx.ellipse(0,0,3+7*p.z,2+4*p.z,0,0,6.3);cx.fill()}
- else{cx.shadowColor="rgba(232,184,70,.9)";cx.shadowBlur=8*p.z;cx.fillStyle=`rgba(226,176,60,${.45+.4*Math.sin(t/500+p.a)})`;cx.beginPath();cx.arc(0,0,1.2+2.4*p.z,0,6.3);cx.fill()}
- cx.restore()});requestAnimationFrame(f)})(0)})();
-/* kamera: miring mengikuti jari/mouse/gyro + parallax scroll */
-(function(){const cam=$("#cam");let tx=0,ty=0,a=0,b=0;
-addEventListener("pointermove",e=>{tx=(e.clientX/innerWidth-.5)*6;ty=-(e.clientY/innerHeight-.5)*4},{passive:true});
-addEventListener("deviceorientation",e=>{if(e.gamma!=null){tx=Math.max(-14,Math.min(14,e.gamma))/2.4;ty=-Math.max(-10,Math.min(10,(e.beta||45)-45))/3}},{passive:true});
-(function l(){a+=(tx-a)*.06;b+=(ty-b)*.06;cam.style.transform=`rotateY(${a.toFixed(3)}deg) rotateX(${b.toFixed(3)}deg)`;requestAnimationFrame(l)})()})();
+ else{cx.fillStyle=`rgba(226,176,60,${.45+.4*Math.sin(t/500+p.a)})`;cx.beginPath();cx.arc(0,0,1.2+2.4*p.z,0,6.3);cx.fill()}
+ cx.restore()})})(0)})();
+/* kamera: miring mengikuti jari/mouse/gyro (jalan hanya saat bergerak) */
+(function(){const cam=$("#cam");let tx=0,ty=0,a=0,b=0,on=0;
+const l=()=>{a+=(tx-a)*.08;b+=(ty-b)*.08;cam.style.transform=`rotateY(${a.toFixed(2)}deg) rotateX(${b.toFixed(2)}deg)`;if(Math.abs(tx-a)+Math.abs(ty-b)>.02)requestAnimationFrame(l);else on=0};
+const k=()=>{if(!on&&!LITE&&!document.body.classList.contains("off")){on=1;requestAnimationFrame(l)}};
+addEventListener("pointermove",e=>{tx=(e.clientX/innerWidth-.5)*6;ty=-(e.clientY/innerHeight-.5)*4;k()},{passive:true});
+addEventListener("deviceorientation",e=>{if(e.gamma!=null){const nx=Math.max(-14,Math.min(14,e.gamma))/2.4;if(Math.abs(nx-tx)>.25){tx=nx;ty=-Math.max(-10,Math.min(10,(e.beta||45)-45))/3;k()}}},{passive:true})})();
 
 /* bunga di kartu pembuka */
 (function(){const c=$("#cvfl");if(!c)return;let sp="",l="",q=[];
@@ -554,10 +614,63 @@ bf.innerHTML=`<svg width="30" height="24" viewBox="0 0 30 24"><path class="wg" d
 /* parallax saat scroll */
 const ly=[...bg.querySelectorAll(".ly")];let gt;
 addEventListener("scroll",()=>{const y=scrollY;ly.forEach(e=>e.style.setProperty("--sy",-Math.min(y*(+e.dataset.k||0),140)+"px"));document.body.classList.add("gust");clearTimeout(gt);gt=setTimeout(()=>document.body.classList.remove("gust"),900)},{passive:true});
+if(window.IntersectionObserver)new IntersectionObserver(e=>document.body.classList.toggle("off",!e[0].isIntersecting)).observe($("#hero"));
 
 })();
 </script>
 
 
+<script>
+/* ===== ADEGAN JAWA KLASIK: dibangun dengan SVG (ringan, tanpa video) ===== */
+(function(){
+const bg=document.getElementById("bg");if(!bg)return;
+let sd=20260201;const rn=()=>{sd|=0;sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},R=(a,b)=>a+rn()*(b-a),f=n=>n.toFixed(1);
+const MAR=["#3d0716","#5a0b1d","#7a1428","#8f1d34"];
+/* pohon maroon */
+function tr(x,y,a,l,w,d,o){const x2=x+Math.cos(a)*l,y2=y+Math.sin(a)*l;o.b+=`<path d="M${f(x)} ${f(y)}L${f(x2)} ${f(y2)}" stroke-width="${f(w)}"/>`;
+ if(d<=0){for(let i=0;i<9;i++)o.l+=`<ellipse cx="${f(x2+R(-12,12))}" cy="${f(y2+R(-12,12))}" rx="${f(R(5,10))}" ry="${f(R(2.4,4))}" fill="${MAR[i%4]}" transform="rotate(${f(R(0,180))} ${f(x2)} ${f(y2)})"/>`;return}
+ for(let i=0;i<(d>1?3:2);i++)tr(x2,y2,a+R(-.85,.85),l*.74,w*.7,d-1,o)}
+function forest(){const o={b:"",l:""};tr(-8,345,-1.15,95,10,4,o);tr(-8,470,-.5,55,6,3,o);return`<g stroke="#2f0612" stroke-linecap="round" fill="none">${o.b}</g>${o.l}`}
+const mir=g=>`<g transform="translate(480 0) scale(-1 1)">${g}</g>`;
+/* ukiran emas sudut atas */
+const sp=(cx,cy,r,t,sg)=>{let d="";for(let i=0;i<=40;i++){const a=sg*i/40*t*6.283,rr=r*(1-i/46);d+=(i?"L":"M")+f(cx+Math.cos(a)*rr)+" "+f(cy+Math.sin(a)*rr)}return`<path d="${d}"/>`};
+const orn=`<g fill="none" stroke="#b99750" stroke-width="1.5" stroke-linecap="round" opacity=".9"><path d="M-4 34C30 34 50 12 84 24S128 34 142 20"/><path d="M26 -4C40 26 24 52 46 70S34 96 18 100"/><path d="M-4 62C20 60 36 76 60 62"/><path d="M0 52A52 52 0 0 0 52 0" stroke-dasharray="2 4"/>${sp(84,40,13,2.4,1)}${sp(142,32,9,2,-1)}${sp(60,76,9,2,-1)}${sp(18,112,9,2.4,1)}${sp(112,12,7,2,-1)}<path d="M44 28q6-12 14 0q-8 6-14 0M96 14q6-10 12 0q-6 5-12 0M30 52q-2-10 6-10q2 8-6 10" fill="#d9bd75" stroke="none" opacity=".7"/></g>`;
+/* gunung */
+let ml="";for(let i=0;i<22;i++)ml+=`<path d="M${f(240+(i-11)*1.2)} ${f(345+Math.abs(i-11)*2)}L${f(240+(i-11)*16.5)} 640" stroke="#d9c3b4" stroke-width=".8" opacity=".55"/>`;
+const mt=`<defs><linearGradient id="jmg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf6" stop-opacity=".95"/><stop offset="1" stop-color="#f1dfd0" stop-opacity=".2"/></linearGradient></defs><path d="M40 640L120 560L190 470L222 372L240 332L260 372L300 462L370 556L450 640Z" fill="url(#jmg)"/>${ml}`;
+/* wayang kulit emas (menghadap kanan) */
+const wy=`<g stroke="#6b4510" stroke-width="1.4" stroke-linejoin="round" fill="url(#jgold)"><path d="M52 150C30 170 22 210 34 250C40 270 30 290 22 312C40 300 56 276 54 246C52 216 62 186 70 160Z"/><path d="M54 196H104C112 240 120 286 124 330H30C38 286 48 240 54 196Z"/><path d="M104 214C128 222 142 246 140 276C138 292 128 304 120 330C118 290 112 252 104 214Z"/><path d="M58 128C66 122 90 122 100 128L104 200H54Z"/><path d="M74 104H88L92 128H66Z"/><path d="M80 54C90 54 94 62 96 68L108 82L99 86L103 92L96 96L99 102L90 108L76 106L70 90L70 62Z"/><path d="M64 66C58 52 60 38 68 30C66 22 72 14 80 12C80 4 86 -2 92 2C96 8 94 12 96 16C104 18 106 28 100 36C106 44 102 56 96 66C90 60 74 60 64 66Z"/><path d="M96 132C112 142 120 160 126 184C128 192 124 198 120 196C112 176 104 160 92 148Z"/><path d="M118 196L146 150M146 150C156 140 170 146 164 160C158 172 148 166 146 150Z"/></g><g fill="none" stroke="#6b4510" stroke-width="1.6" stroke-dasharray="1 3" stroke-linecap="round"><path d="M60 136Q78 152 98 136M54 200H104M70 30Q82 44 96 30"/><path d="M60 214L100 300M80 214L112 300M100 214L120 300" stroke-dasharray="none" stroke-width=".8" opacity=".5"/></g><ellipse cx="92" cy="76" rx="3" ry="1.4" fill="#3a1c0a"/>`;
+const WY=`<g transform="translate(-34 450) scale(1.1)">${wy}</g>`;
+/* joglo + jalan */
+let col="";for(let i=0;i<7;i++)col+=`<rect x="${80+i*52}" y="714" width="8" height="88" fill="#6e3f22"/><path d="M${76+i*52} 714h16l-3 8h-10z" fill="#c2a15b"/>`;
+const jg=`<defs><pattern id="jtl" width="7" height="5" patternUnits="userSpaceOnUse"><path d="M0 4.5H7" stroke="#3a0b16" stroke-width=".9"/></pattern><linearGradient id="jrf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b5594f"/><stop offset="1" stop-color="#6b1a2d"/></linearGradient><radialGradient id="jgw"><stop offset="0" stop-color="#fff0b8"/><stop offset="1" stop-color="#e58a35"/></radialGradient></defs><rect x="70" y="706" width="340" height="96" fill="#2e120e"/><rect x="84" y="716" width="312" height="84" fill="url(#jgw)"/>${col}<rect x="214" y="728" width="52" height="72" fill="#4a2414" stroke="#c2a15b" stroke-width="1.2"/><path d="M240 728V800M222 742H258M222 764H258" stroke="#c2a15b" stroke-width=".8"/><circle cx="236" cy="768" r="2" fill="#f3d98b"/><circle cx="244" cy="768" r="2" fill="#f3d98b"/><rect x="56" y="800" width="368" height="9" fill="#d9c8a4"/>${["M36 712Q240 696 444 712L360 650H120Z","M150 652H330L280 598H200Z"].map(d=>`<path d="${d}" fill="url(#jrf)" stroke="#3a0b16" stroke-width="1.6"/><path d="${d}" fill="url(#jtl)"/>`).join("")}<path d="M120 650H360M200 598H280" stroke="#c2a15b" stroke-width="2"/><path d="M240 574L246 598H234Z" fill="#c2a15b"/><g fill="#ffd27a" class="jfk"><circle cx="150" cy="796" r="13" opacity=".55"/><circle cx="330" cy="796" r="13" opacity=".55"/><circle cx="240" cy="740" r="10" opacity=".4"/></g>`;
+let ln="";[868,890,920,955].forEach(y=>{const t=(y-850)/122;ln+=`<path d="M${f(210-68*t)} ${y}H${f(270+68*t)}" stroke="#b9ad9d" stroke-width=".8"/>`});
+const pt=`<rect x="176" y="809" width="128" height="9" fill="#c9ad88"/><rect x="168" y="818" width="144" height="12" fill="#b89a7a"/><rect x="160" y="830" width="160" height="20" fill="#a68866"/><path d="M168 818H312M160 830H320" stroke="#ffe3a0" stroke-width="1" opacity=".7"/><path d="M210 850H270L338 972H142Z" fill="#6f6577" stroke="#cbbfae"/>${ln}<g fill="#ffd27a" class="jfk"><circle cx="168" cy="858" r="9" opacity=".6"/><circle cx="312" cy="858" r="9" opacity=".6"/></g>`;
+/* bunga */
+const GR=[["#5a0b1d","#b02a42","#e47f8b"],["#b9607c","#f0aebd","#fde6e8"],["#7d1730","#c24057","#f0a3ae"],["#d8d0c4","#fffaf0","#ffffff"]];
+const defs=`<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="jgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe9a0"/><stop offset=".45" stop-color="#c8963a"/><stop offset=".75" stop-color="#f3d06f"/><stop offset="1" stop-color="#9a6a1c"/></linearGradient>${GR.map((g,i)=>`<radialGradient id="jr${i}" cx=".5" cy="1" r="1.1"><stop offset="0" stop-color="${g[0]}"/><stop offset=".55" stop-color="${g[1]}"/><stop offset="1" stop-color="${g[2]}"/></radialGradient>`).join("")}</defs></svg>`;
+const lf=(x,y,a,l)=>`<path d="M0 0C${f(l*.3)} ${f(-l*.32)} ${f(l*.75)} ${f(-l*.3)} ${f(l)} 0C${f(l*.75)} ${f(l*.3)} ${f(l*.3)} ${f(l*.32)} 0 0Z" transform="translate(${f(x)} ${f(y)}) rotate(${f(a)})" fill="${rn()<.5?"#5f6b3a":"#7d8a52"}" stroke="rgba(30,40,12,.45)" stroke-width=".7"/>`;
+const rs=(x,y,r,k)=>{let s=`<g transform="translate(${f(x)} ${f(y)}) rotate(${f(R(0,360))})">`;[[1,7],[.68,6],[.4,5]].forEach(([m,n],j)=>{for(let i=0;i<n;i++)s+=`<ellipse cy="${f(-r*m*.52)}" rx="${f(r*m*.46)}" ry="${f(r*m*.58)}" fill="url(#jr${k})" stroke="rgba(60,0,15,.35)" stroke-width=".6" transform="rotate(${f(i*360/n+j*21)})"/>`});return s+"</g>"};
+const bf=(x,y)=>`<g transform="translate(${x} ${y})"><path class="wg" d="M15 12C10 0 0 2 2 11C3 17 10 16 15 12Z" fill="#fff" stroke="#d98ba0" stroke-width=".8"/><path class="wg r" d="M15 12C20 0 30 2 28 11C27 17 20 16 15 12Z" fill="#fff" stroke="#d98ba0" stroke-width=".8"/></g>`;
+function cl(a,b,bx){let l="",q=[];for(let i=0;i<16;i++)l+=lf(R(a,b),R(900,985),R(-175,-5),R(34,64));for(let i=0;i<9;i++){const y=R(850,975);q.push([y,rs(R(a,b),y,R(15,32),i%4)])}return l+q.sort((m,n)=>m[0]-n[0]).map(e=>e[1]).join("")+bf(bx,830)}
+/* rakit lapisan (belakang -> depan) */
+const L=(c,d,s,oy,vb,par,inner,an)=>`<div class="jl ${c}" style="--d:${d};--s:${s};--oy:${oy}"><div class="jw ${an==="at"||an==="af"||an==="aw"?"sw":""}"><div class="ji ${an}">${`<svg viewBox="${vb}" preserveAspectRatio="${par}">${inner}</svg>`}</div></div></div>`;
+const T=(d,s,i,an)=>L("t",d,s,"0%","0 0 480 400","xMidYMin slice",i,an),B=(d,s,i,an,oy)=>L("b",d,s,oy||"100%","0 400 480 560","xMidYMax slice",i,an);
+const fo=forest();
+const jv=document.createElement("div");jv.id="jv";
+jv.innerHTML=defs+`<div class="jx jrays"></div>`+B(2,1,mt,"am")+`<div class="jmist"></div>`+T(6,1,fo,"at")+T(6,-1,mir(fo),"at").replace('style="--d:6;--s:-1','style="--d:6;--s:-1')+
+ `<div class="jx jg"></div>`+B(4,1,jg,"aj")+B(5,1,pt,"ap")+B(11,1,WY,"aw")+B(11,-1,mir(WY),"aw")+B(16,1,cl(-10,185,40),"af")+B(16,-1,mir(cl(-10,185,70)),"af")+
+ T(7,1,orn,"ao")+T(7,-1,mir(orn),"ao")+`<div class="jsheen"></div><div class="jmar"></div>`;
+bg.insertBefore(jv,bg.firstChild);
+/* parallax ringan: jari / mouse / giroskop / scroll */
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;if(reduce)return;
+let tx=0,ty=0,cx=0,cy=0,sy=0,cs=0,on=0;
+const lp=()=>{cx+=(tx-cx)*.07;cy+=(ty-cy)*.07;cs+=(sy-cs)*.15;jv.style.setProperty("--tx",cx.toFixed(3));jv.style.setProperty("--ty",cy.toFixed(3));jv.style.setProperty("--sy",cs.toFixed(3));if(Math.abs(tx-cx)+Math.abs(ty-cy)+Math.abs(sy-cs)>.003)requestAnimationFrame(lp);else on=0};
+const kick=()=>{if(!on&&document.body.classList.contains("opened")&&!document.body.classList.contains("off")){on=1;requestAnimationFrame(lp)}};
+addEventListener("pointermove",e=>{tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*1.2;kick()},{passive:true});
+addEventListener("deviceorientation",e=>{if(e.gamma!=null){tx=Math.max(-20,Math.min(20,e.gamma))/20;ty=Math.max(-15,Math.min(15,(e.beta||45)-45))/25;kick()}},{passive:true});
+addEventListener("scroll",()=>{sy=-Math.min(scrollY/600,1);kick()},{passive:true});
+})();
+</script>
 </body>
 </html>
